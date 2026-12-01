@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PolyAthlete — Train live, together.</title>
-<meta name="description" content="PolyAthlete turns every run, ride, swim, lift and match into a live broadcast. Friends tune in and cheer, Jock builds your plan, and every workout is graded against it.">
+<meta name="description" content="PolyAthlete turns every run, ride, swim, lift and match into a live broadcast. Friends tune in and cheer, Jock builds your plan, a daily readiness score keeps you healthy, and Pro takes it further. Ask for Android beta access.">
 <meta property="og:title" content="PolyAthlete">
 <meta property="og:description" content="Train live, together. An AI coach, live broadcasts and plan-graded workouts for athletes who do more than one sport.">
 <meta property="og:image" content="https://polyathlete.live/img/dashboard.jpg?v=s23">
@@ -100,6 +100,26 @@
   .closing p { color: var(--muted); margin: 18px auto 0; max-width: 34em; font-size: 18px; }
   .closing .bar { margin: 40px auto 0; width: 180px; }
 
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; margin-top: 40px; }
+  .tile { background: var(--bg); padding: 28px; }
+  .tile h3 { font-size: 19px; letter-spacing: -.01em; font-weight: 800; }
+  .tile p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+  .tile .mono { color: var(--cyan); display: block; margin-bottom: 10px; font-size: 11px; }
+  section.block { padding: 88px 0; border-top: 1px solid var(--line); }
+  .block h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -.03em; font-weight: 800; margin-top: 14px; }
+  .block .lead { margin-top: 18px; color: var(--muted); font-size: 17px; max-width: 40em; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .plan { border: 1px solid var(--line); border-radius: 20px; padding: 32px; background: var(--surface); }
+  .plan.pro { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--spectrum) border-box; border: 1px solid transparent; }
+  .plan h3 { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+  .plan .sub { color: var(--muted); margin-top: 4px; }
+  .plan ul { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
+  .plan li { display: flex; gap: 12px; align-items: baseline; }
+  .plan li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); transform: translateY(-2px); }
+  .plan.pro li::before { background: var(--cyan); }
+  .note { margin-top: 18px; color: var(--muted); font-size: 14px; }
+  .chip-link { text-decoration: none; color: var(--text); }
+  .closing .cta { margin-top: 32px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
   footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer a { color: var(--muted); }
@@ -108,7 +128,7 @@
     .hero, .feature .wrap { grid-template-columns: 1fr; gap: 40px; }
     .hero { --pw: 196px; min-height: 0; padding-top: 16px; }
     .feature.flip .copy { order: 0; }
-    .tiles { display: grid; gap: 12px; }
+    .tiles, .plans { grid-template-columns: 1fr; }
 
   .stats { grid-template-columns: 1fr; }
     header .chip { display: none; }
@@ -123,7 +143,7 @@
       <span class="brand-row"><span class="dot"></span><span>poly<b>athlete</b></span></span>
       <span class="bar"></span>
     </a>
-    <span class="chip mono"><span class="dot"></span>Coming soon to Android</span>
+    <a class="chip mono chip-link" href="mailto:support@polyathlete.live?subject=PolyAthlete%20beta%20access&amp;body=I%27d%20like%20to%20join%20the%20PolyAthlete%20Android%20beta.%20My%20Google%20Play%20email%20is%3A%20"><span class="dot"></span>Android beta · Ask for access</a>
   </div>
 </header>
 
@@ -134,8 +154,9 @@
       <h1 style="margin-top:16px">Every workout is<br><em>on air.</em></h1>
       <p>Run, ride, swim, lift or play. PolyAthlete broadcasts it live so friends can tune in and cheer you on. Jock, your AI coach, builds the plan. Then every workout is graded against it, so each one counts.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#live">See how it works</a>
-        <a class="btn btn-ghost" href="#jock">Meet Jock</a>
+        <a class="btn btn-primary" href="mailto:support@polyathlete.live?subject=PolyAthlete%20beta%20access&amp;body=I%27d%20like%20to%20join%20the%20PolyAthlete%20Android%20beta.%20My%20Google%20Play%20email%20is%3A%20">Ask for beta access</a>
+        <a class="btn btn-ghost" href="#live">See how it works</a>
+        <a class="btn btn-ghost" href="#pro">PolyAthlete Pro</a>
       </div>
     </div>
     <div class="phones">
@@ -153,7 +174,9 @@
         <ul>
           <li>Live map, splits and heart-rate zones</li>
           <li>Cheers and live chat while you run</li>
-          <li>Running, cycling, swimming, strength and team sports</li>
+          <li>Stream your workout camera to your own YouTube channel, with your heart rate, route and stats on screen</li>
+          <li>Live sets for strength sessions, scores for matches</li>
+          <li>Livestreaming unlocks at 10 followers</li>
         </ul>
       </div>
       <div class="shots">
@@ -177,7 +200,6 @@
       </div>
       <div class="shots">
         <div class="phone"><video data-src="video/jock.mp4?v=s23" poster="video/jock.jpg?v=s23" muted loop playsinline preload="none" aria-label="Jock proposing a dated 10K training plan"></video></div>
-        <div class="phone"><video data-src="video/workout.mp4?v=s23" poster="video/workout.jpg?v=s23" muted loop playsinline preload="none" aria-label="Workout designer with step-by-step structure"></video></div>
       </div>
     </div>
   </section>
@@ -200,16 +222,64 @@
     </div>
   </section>
 
+  <section class="block" id="sports">
+    <div class="wrap">
+      <span class="mono kicker">Every sport, one place</span>
+      <h2>More than a running app.</h2>
+      <p class="lead">Record runs, rides, swims, walks, gym sessions and matches with your phone or your watch. Each sport gets the numbers that matter to it.</p>
+      <div class="tiles">
+        <div class="tile"><span class="mono">Football · Hockey · Basketball</span><h3>Match tracking</h3><p>Score, halves, distance, speed bands, sprints and a heatmap of where you played. No watch? Your phone's motion sensors count steps, load and impacts.</p></div>
+        <div class="tile"><span class="mono">Tennis · Badminton · Pickleball</span><h3>Point by point</h3><p>Tap each point as it happens. Sets, games and the full score sheet land on your activity.</p></div>
+        <div class="tile"><span class="mono">Team matches</span><h3>Play with friends</h3><p>Start a match, share the join code, and everyone records into the same game.</p></div>
+        <div class="tile"><span class="mono">Strength</span><h3>Routines and programs</h3><p>Build routines from an exercise library, log every set and rest, and follow ready-made programs. Followers can watch your sets live.</p></div>
+        <div class="tile"><span class="mono">Ride · Swim · Walk · Cardio</span><h3>Your whole week</h3><p>Ride speed and climbing, swim pace and laps, walks, and machine cardio logged by time.</p></div>
+        <div class="tile"><span class="mono">Watches</span><h3>Bring your device</h3><p>Garmin, Wear OS and Health Connect. Or just your phone: GPS plus motion sensors.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="goals">
+    <div class="wrap">
+      <span class="mono kicker">Goals and plans</span>
+      <h2>A goal becomes<br>a programme.</h2>
+      <p class="lead">Pick a goal, from a first 5K to a stronger squat, and PolyAthlete builds a rolling two-week programme around it, then keeps adjusting as you train.</p>
+      <div class="tiles">
+        <div class="tile"><span class="mono">Goal wizard</span><h3>Any sport, any target</h3><p>Race times, distances and training goals across your sports, each with a clear path and progress you can see.</p></div>
+        <div class="tile"><span class="mono">Programme builder</span><h3>Real sessions</h3><p>Runs, strength and recovery sessions built as structured workouts you can start straight from your week.</p></div>
+        <div class="tile"><span class="mono">Workout designer</span><h3>Structured workouts</h3><p>Intervals, pyramids and progressions with pace, heart-rate or effort targets, step by step.</p></div>
+        <div class="tile"><span class="mono">Route builder</span><h3>Plan the route</h3><p>Tap to draw a route that follows roads and paths, see the elevation, and get a finish time based on your own pace.</p></div>
+        <div class="tile"><span class="mono">Conditions</span><h3>Pick the better route</h3><p>Compare up to four routes against the forecast: heat, wind and rain along the way, timed to your pace.</p></div>
+        <div class="tile"><span class="mono">Execution report</span><h3>Graded against the plan</h3><p>Every planned workout gets a report: what you hit, what drifted, and what to carry into the next one.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="recovery">
+    <div class="wrap">
+      <span class="mono kicker">Recovery</span>
+      <h2>Know when to push,<br>and when to rest.</h2>
+      <p class="lead">A 20-second morning check-in turns into a daily readiness score. PolyAthlete then checks today's plan against it and suggests a lighter session when your body needs one.</p>
+      <div class="tiles">
+        <div class="tile"><span class="mono">Morning check-in</span><h3>Sleep, energy, soreness</h3><p>Three quick answers and a body map for anything that hurts, with an optional reminder at the time you choose.</p></div>
+        <div class="tile"><span class="mono">Health data</span><h3>HRV and resting heart rate</h3><p>Sleep, heart-rate variability and resting heart rate from Health Connect feed your readiness and its baseline.</p></div>
+        <div class="tile"><span class="mono">Today</span><h3>Risk, explained</h3><p>See why today's session is flagged, from pain, training load and recovery, and trim or move it in one tap.</p></div>
+        <div class="tile"><span class="mono">After every workout</span><h3>Pain check</h3><p>Note effort and any new aches when you finish, so problems show up before they become injuries.</p></div>
+        <div class="tile"><span class="mono">Private by default</span><h3>Share if you want</h3><p>Your journal stays on your phone. Choose to show your readiness and sore areas to your followers.</p></div>
+        <div class="tile"><span class="mono">Cycle tracking</span><h3>Optional, on device</h3><p>Optional cycle tracking stays encrypted on your phone and is never sent to our servers.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="feature flip" id="group-runs">
     <div class="wrap">
       <div class="copy">
-        <span class="mono kicker">Group runs</span>
+        <span class="mono kicker">Discover and events</span>
         <h2>Find your<br>crew nearby.</h2>
-        <p>Discover tells you which group runs are starting soon near you, from easy park loops to tempo sessions and lake runs.</p>
+        <p>Discover has a tab for each sport: running, swimming, cycling and match sports. Each one shows who's live, what's starting soon near you and who's been active this week.</p>
         <ul>
-          <li>Group runs and public plans near you</li>
-          <li>Start time, distance, meeting point and who's going</li>
-          <li>Open the full plan before you head out</li>
+          <li>Group sessions near you with start time, meeting point and who's going</li>
+          <li>Watch a race live on the course map and see who has passed each point</li>
+          <li>A city channel to chat with athletes nearby</li>
         </ul>
       </div>
       <div class="shots">
@@ -231,18 +301,52 @@
     </div>
   </section>
 
+  <section class="block" id="pro">
+    <div class="wrap">
+      <span class="mono kicker">PolyAthlete Pro</span>
+      <h2>Free to train.<br>Pro to go further.</h2>
+      <p class="lead">Everything above is free. Pro removes the limits on coaching, goals and history, and lets you power Jock with your own AI.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="sub">For every athlete</p>
+          <ul>
+            <li>Live broadcasting, cheers and chat</li>
+            <li>Every sport, watch sync and recovery journal</li>
+            <li>Jock with a daily message allowance</li>
+            <li>One active goal at a time</li>
+            <li>Analytics for the last 4 weeks</li>
+          </ul>
+        </div>
+        <div class="plan pro">
+          <h3>Pro</h3>
+          <p class="sub">Monthly or yearly</p>
+          <ul>
+            <li><span><b>Unlimited Jock.</b> Plans, questions and group chats with no daily cap.</span></li>
+            <li><span><b>Up to 10 goals at once.</b> Train for a race, a lift and a season together.</span></li>
+            <li><span><b>Your full history.</b> Analytics and trends across every workout, not just the last 4 weeks.</span></li>
+            <li><span><b>Match insights.</b> Football heatmaps and sprint breakdowns.</span></li>
+            <li><span><b>Bring your own AI.</b> Power Jock with your own Claude, OpenAI or Gemini API key. Free to try for 14 days, then included with Pro.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Your own AI key uses your API credits, not a Claude.ai or ChatGPT subscription. Keys are encrypted on our servers and never shown again.</p>
+    </div>
+  </section>
+
   <div class="wrap">
     <div class="stats">
-      <div class="stat"><b>Live</b><span>Every run broadcast in real time</span></div>
-      <div class="stat"><b>Plan-first</b><span>Workouts graded against your plan</span></div>
-      <div class="stat"><b>Jock</b><span>An AI coach that builds the plan</span></div>
+      <div class="stat"><b>12+</b><span>Sports, from runs to pickleball</span></div>
+      <div class="stat"><b>Live</b><span>Every workout broadcast in real time</span></div>
+      <div class="stat"><b>Readiness</b><span>A daily score from your check-in and health data</span></div>
     </div>
   </div>
 
   <section class="closing">
     <div class="wrap">
       <h2>Train together, even alone.</h2>
-      <p>PolyAthlete is for runners, cyclists, swimmers, lifters and team-sport players, and everyone who does more than one. Coming soon to Android.</p>
+      <p>PolyAthlete is for runners, cyclists, swimmers, lifters and team-sport players, and everyone who does more than one. The Android beta is open now.</p>
+      <div class="cta"><a class="btn btn-primary" href="mailto:support@polyathlete.live?subject=PolyAthlete%20beta%20access&amp;body=I%27d%20like%20to%20join%20the%20PolyAthlete%20Android%20beta.%20My%20Google%20Play%20email%20is%3A%20">Ask for beta access</a></div>
       <div class="bar"></div>
     </div>
   </section>
