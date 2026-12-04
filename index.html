@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PolyAthlete — Every workout is on air.</title>
-<meta name="description" content="PolyAthlete turns every run, ride, swim, lift and match into a live broadcast. Friends tune in and cheer, Jock builds your plan, a daily readiness score keeps you healthy, and Pro takes it further. Ask for Android beta access.">
+<meta name="description" content="PolyAthlete puts your workouts on air. Friends tune in, Jock writes the plan, and one score each morning tells you when to rest. Ask for Android beta access.">
 <meta property="og:title" content="PolyAthlete">
-<meta property="og:description" content="Every workout is on air. Live broadcasts, an AI coach and a daily readiness score for athletes who do more than one sport.">
+<meta property="og:description" content="Every workout is on air. Go live, get coached, know when to rest.">
 <meta property="og:image" content="https://polyathlete.live/img/dashboard.jpg?v=s23">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -78,8 +78,10 @@
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
   .tab { appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; padding: 12px 18px; border-radius: 4px; background: var(--surface); color: var(--muted); }
   .tab[aria-selected="true"] { background: var(--sport, var(--red)); color: #000; }
-  .stage { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; background: var(--ink); border-radius: 8px; padding: 56px; min-height: 680px; }
-  .stage .big { font-size: clamp(64px, 10vw, 140px); line-height: .85; letter-spacing: -.06em; font-weight: 700; text-transform: uppercase; color: var(--sport, var(--red)); }
+  .stage { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; background: var(--ink); border-radius: 8px; padding: 56px; min-height: 520px; }
+  .quiet .sec-head { margin-bottom: 24px; }
+  .quiet .tab { font-size: 13px; padding: 9px 14px; }
+  .stage .big { font-size: clamp(48px, 6.5vw, 92px); line-height: .85; letter-spacing: -.06em; font-weight: 700; text-transform: uppercase; color: var(--sport, var(--red)); }
   .stage h3 { font-size: 28px; letter-spacing: -.02em; font-weight: 600; margin-top: 20px; }
   .stage p { color: var(--muted); font-size: 17px; margin-top: 12px; max-width: 32em; }
   .stage ul { list-style: none; margin-top: 24px; display: grid; gap: 10px; }
@@ -192,7 +194,7 @@
   <div class="wrap">
     <a class="brand" href="/" aria-label="PolyAthlete home"><span class="dot"></span><span>poly<b>athlete</b></span></a>
     <nav aria-label="Sections">
-      <a href="#sports">Sports</a>
+      <a href="#sports">Train</a>
       <a href="#features">Features</a>
       <a href="#recovery">Recovery</a>
       <a href="#pro">Pro</a>
@@ -203,12 +205,12 @@
 
 <main>
   <div class="wrap hero">
-    <span class="mono live-pill"><span class="dot"></span>Android beta · Live · Multi-sport · AI coached</span>
+    <span class="mono live-pill"><span class="dot"></span>Android beta</span>
     <h1 style="margin-top:28px">Every<br>workout<br>is <span class="air">on air.</span></h1>
     <div class="hero-foot">
       <div></div>
       <div>
-        <p>Run, ride, swim, lift or play. PolyAthlete broadcasts it live so friends tune in and cheer you on. Jock, your AI coach, builds the plan, and every workout is graded against it.</p>
+        <p>Go live and your people tune in. Jock writes the plan. Every session counts toward something.</p>
         <div class="cta">
           <a class="btn btn-red beta" href="#">Ask for beta access <span class="arr">→</span></a>
           <a class="btn btn-ghost" href="#sports">See it in action</a>
@@ -217,18 +219,12 @@
     </div>
   </div>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Run</span><span>Ride</span><span>Swim</span><span>Strength</span><span>Football</span><span>Hockey</span><span>Basketball</span><span>Tennis</span><span>Badminton</span><span>Pickleball</span><span>Walk</span><span>Cardio</span>
-      <span>Run</span><span>Ride</span><span>Swim</span><span>Strength</span><span>Football</span><span>Hockey</span><span>Basketball</span><span>Tennis</span><span>Badminton</span><span>Pickleball</span><span>Walk</span><span>Cardio</span>
-    </div>
-  </div>
 
-  <section id="sports">
+  <section id="sports" class="quiet">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="mono kicker">Every sport, one place</span><h2>Pick your<br>sport.</h2></div>
-        <p>Record with your phone or your watch. Each sport gets the numbers that matter to it, and all of it can go live.</p>
+        <div><span class="mono kicker">However you train</span></div>
+        <p>Phone or watch. It all goes live.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Sports">
         <button class="tab" role="tab" data-sport="run" aria-selected="true">Run</button>
@@ -243,7 +239,6 @@
           <div class="big" id="s-big">Run.</div>
           <h3 id="s-title">Live pace, splits and cheers.</h3>
           <p id="s-text"></p>
-          <ul id="s-list"></ul>
         </div>
         <div class="stage-visual" id="s-visual"></div>
       </div>
@@ -254,16 +249,16 @@
     <div class="wrap">
       <div class="sec-head">
         <div><span class="mono kicker">Inside the app</span><h2>Train live,<br>together.</h2></div>
-        <p>Friends watch, Jock plans, and every session gets graded. Pick a feature to see it.</p>
+        <p>Friends watch. Jock plans. Every session counts.</p>
       </div>
       <div class="rows">
         <div class="row-list" role="tablist" aria-label="Features">
-          <button class="frow" role="tab" aria-selected="true" data-clip="observatory"><span class="n">01</span><b>Go live</b><p>Start a workout and followers watch your pace, heart rate and route in real time, and send cheers that reach you mid-session. Stream your workout camera to your own YouTube channel with your stats on screen. Livestreaming unlocks at 10 followers.</p></button>
-          <button class="frow" role="tab" aria-selected="false" data-clip="jock"><span class="n">02</span><b>Ask Jock</b><p>"10K in 50 minutes on March 15." Jock, your AI coach, asks what it needs, counts back from race day and lays out dated sessions you add to your week in one tap.</p></button>
-          <button class="frow" role="tab" aria-selected="false" data-clip="workout"><span class="n">03</span><b>Set a goal</b><p>Pick a goal and get a rolling two-week programme of runs, strength and recovery sessions. Design structured workouts, build routes that follow roads and paths, and compare routes against the forecast.</p></button>
-          <button class="frow" role="tab" aria-selected="false" data-clip="report"><span class="n">04</span><b>See how you did</b><p>Every planned workout gets an execution report: steps hit, pace on target, what drifted, and one thing to carry into the next one.</p></button>
-          <button class="frow" role="tab" aria-selected="false" data-clip="groupruns"><span class="n">05</span><b>Find your crew</b><p>Discover has a tab for each sport: who's live, sessions starting near you, races you can watch on a course map, and who's been active this week.</p></button>
-          <button class="frow" role="tab" aria-selected="false" data-clip="share"><span class="n">06</span><b>Share it</b><p>Turn any workout into a poster: city prints, route art or full split breakdowns, sized for stories and feeds.</p></button>
+          <button class="frow" role="tab" aria-selected="true" data-clip="observatory"><span class="n">01</span><b>Go live</b><p>Start a workout and your people tune in, cheering in real time. Stream your camera to YouTube once you reach 10 followers.</p></button>
+          <button class="frow" role="tab" aria-selected="false" data-clip="jock"><span class="n">02</span><b>Ask Jock</b><p>Tell your coach the goal. Get a plan with dates on it.</p></button>
+          <button class="frow" role="tab" aria-selected="false" data-clip="workout"><span class="n">03</span><b>Set a goal</b><p>A goal becomes a two-week programme that adjusts as you do.</p></button>
+          <button class="frow" role="tab" aria-selected="false" data-clip="report"><span class="n">04</span><b>See how you did</b><p>Every planned session, graded. What worked, what drifted, what’s next.</p></button>
+          <button class="frow" role="tab" aria-selected="false" data-clip="groupruns"><span class="n">05</span><b>Find your crew</b><p>Who’s live, who’s nearby, and races you can watch.</p></button>
+          <button class="frow" role="tab" aria-selected="false" data-clip="share"><span class="n">06</span><b>Share it</b><p>Posters worth posting.</p></button>
         </div>
         <div class="phone"><video id="row-video" data-src="video/observatory.mp4?v=s23" poster="video/observatory.jpg?v=s23" muted loop playsinline preload="none" aria-label="App screen for the selected feature"></video></div>
       </div>
@@ -274,13 +269,13 @@
     <div class="wrap recovery">
       <div>
         <span class="mono kicker">Recovery</span>
-        <h2>Know when<br>to rest.</h2>
-        <p style="color:var(--muted);font-size:17px;margin:24px 0 32px;max-width:32em">A 20-second morning check-in becomes a daily readiness score. PolyAthlete checks today's plan against it and suggests a lighter session when your body needs one.</p>
+        <h2>Rest is<br>training too.</h2>
+        <p style="color:var(--muted);font-size:17px;margin:24px 0 32px;max-width:32em">Twenty seconds each morning. One score that tells you whether to push.</p>
         <ul>
-          <li><b>Morning check-in</b><span>Sleep, energy and soreness, plus a body map for anything that hurts.</span></li>
-          <li><b>Health data</b><span>Sleep, HRV and resting heart rate from Health Connect build your baseline.</span></li>
-          <li><b>Today's risk, explained</b><span>See why a session is flagged, then trim or move it in one tap.</span></li>
-          <li><b>Private by default</b><span>Your journal stays on your phone. Share readiness and sore areas with followers only if you choose.</span></li>
+          <li><b>Check in</b><span>Sleep, energy, soreness. A few taps.</span></li>
+          <li><b>Know your baseline</b><span>HRV and resting heart rate from Health Connect.</span></li>
+          <li><b>A smarter today</b><span>When your body says ease off, your plan does too.</span></li>
+          <li><b>Yours to share</b><span>Private by default. Show your followers if you like.</span></li>
         </ul>
       </div>
       <div class="metrics" aria-label="Example recovery metrics">
@@ -312,35 +307,35 @@
     <div class="wrap">
       <div class="sec-head">
         <div><span class="mono kicker">PolyAthlete Pro</span><h2>Free to train.<br>Pro to go further.</h2></div>
-        <p>Everything above is free. Pro removes the limits on coaching, goals and history, and lets you power Jock with your own AI.</p>
+        <p>Everything here is free. Pro takes the limits off.</p>
       </div>
       <div class="plans">
         <div class="plan">
           <h3>Free</h3>
           <p class="sub">For every athlete</p>
           <ul>
-            <li><span><b>Live</b> broadcasting, cheers and chat</span></li>
-            <li><span><b>Every sport</b>, watch sync and recovery journal</span></li>
-            <li><span><b>Jock</b> with a daily message allowance</span></li>
-            <li><span><b>One</b> active goal at a time</span></li>
-            <li><span><b>4 weeks</b> of analytics</span></li>
+            <li><span><b>Go live</b>, cheer and chat</span></li>
+            <li><span><b>Recovery</b> journal and readiness</span></li>
+            <li><span><b>Jock</b>, with a daily allowance</span></li>
+            <li><span><b>One goal</b> at a time</span></li>
+            <li><span><b>Four weeks</b> of history</span></li>
           </ul>
         </div>
         <div class="plan pro">
           <h3>Pro<span class="badge mono">Monthly or yearly</span></h3>
           <p class="sub">Everything in Free, plus</p>
           <ul>
-            <li><span><b>Unlimited Jock.</b> Plans, questions and group chats with no daily cap.</span></li>
-            <li><span><b>Up to 10 goals at once.</b> Train for a race, a lift and a season together.</span></li>
-            <li><span><b>Your full history.</b> Analytics and trends across every workout.</span></li>
-            <li><span><b>Match insights.</b> Football heatmaps and sprint breakdowns.</span></li>
-            <li><span><b>Bring your own AI.</b> Power Jock with your own Claude, OpenAI or Gemini API key.</span></li>
+            <li><span><b>Unlimited Jock.</b> Ask anything, any time.</span></li>
+            <li><span><b>Ten goals at once.</b> The race and the season.</span></li>
+            <li><span><b>Your whole history.</b> Every workout, every trend.</span></li>
+            <li><span><b>Match insights.</b> Heatmaps and sprints.</span></li>
+            <li><span><b>Your own AI.</b> Claude, OpenAI or Gemini.</span></li>
           </ul>
           <div class="spacer"></div>
-          <div class="trial"><b>Try your own AI free for 14 days</b><span>Add a key in Settings to start. After 14 days it's included with Pro.</span></div>
+          <div class="trial"><b>Bring your own AI, free for 14 days</b><span>Then it's part of Pro.</span></div>
         </div>
       </div>
-      <p class="fine">Your own AI key uses your API credits, not a Claude.ai or ChatGPT subscription. Keys are encrypted on our servers and never shown again.</p>
+      <p class="fine">Uses your API credits, not a Claude.ai or ChatGPT subscription. Keys are encrypted and never shown again.</p>
     </div>
   </section>
 
@@ -349,7 +344,7 @@
       <span class="mono">Android beta</span>
       <h2 style="margin-top:16px">Train together,<br>even alone.</h2>
       <div class="row">
-        <p>For runners, cyclists, swimmers, lifters and team-sport players, and everyone who does more than one. The Android beta is open now.</p>
+        <p>The Android beta is open.</p>
         <a class="btn beta" href="#">Ask for beta access →</a>
       </div>
     </div>
@@ -373,25 +368,20 @@
   const clip = (name, label) => `<div class="phone"><video src="video/${name}.mp4?v=s23" poster="video/${name}.jpg?v=s23" muted loop playsinline ${reduce ? '' : 'autoplay'} preload="none" aria-label="${label}"></video></div>`;
 
   const SPORTS = {
-    run: { color: '#FF3B2F', big: 'Run.', title: 'Live pace, splits and cheers.',
-      text: 'Followers watch your run on a live map and cheer you on. Afterwards you get splits, heart-rate zones and a grade against your plan.',
-      list: ['Live map, pace, splits and heart-rate zones', 'Structured intervals with on-screen targets', 'Garmin and Wear OS sync, or just your phone'],
+    run: { color: '#FF3B2F', big: 'Run.', title: 'Every split, live.',
+      text: 'Your pace on their screen. Their cheers in your ear.',
       visual: () => clip('stats', 'Live pace, heart rate and cadence charts, then splits') },
-    ride: { color: '#FFB020', big: 'Ride.', title: 'Speed, climbing and the route.',
-      text: 'Rides broadcast live like runs: speed, distance, elevation and your route, with followers along for every climb.',
-      list: ['Live speed and route', 'Climbing and elevation profile', 'Routes that follow roads and paths'],
+    ride: { color: '#FFB020', big: 'Ride.', title: 'Every climb, shared.',
+      text: 'Speed, route and elevation, as it happens.',
       visual: () => clip('multisport', 'Live ride and swim broadcasts alongside runs') },
-    swim: { color: '#22D3EE', big: 'Swim.', title: 'Pace per 100 and every lap.',
-      text: 'Log swims with pace and laps, and share them with your followers like any other workout.',
-      list: ['Swim pace and laps', 'Shows up live alongside runs and rides', 'Counts toward your goals and weekly load'],
+    swim: { color: '#22D3EE', big: 'Swim.', title: 'Every length counts.',
+      text: 'Pace and laps, logged and shared.',
       visual: () => clip('multisport', 'Live ride and swim broadcasts alongside runs') },
-    lift: { color: '#A78BFA', big: 'Lift.', title: 'Routines, programs and live sets.',
-      text: 'Build routines from an exercise library, log every set and rest, and follow ready-made programs. Followers can watch your sets as you go.',
-      list: ['Routines, programs and rest timers', 'Live sets for followers', 'Recovery suggestions between sessions'],
+    lift: { color: '#A78BFA', big: 'Lift.', title: 'Every set, seen.',
+      text: 'Routines, programs and rest, with friends watching the bar.',
       visual: () => clip('dashboard', 'Live dashboard showing a run and a strength session') },
-    football: { color: '#3DDC84', big: 'Play.', title: 'Football, hockey and basketball.',
-      text: 'Track a match with your watch or just your phone: score, halves, distance, speed bands, sprints and a heatmap of where you played. Start a team match and friends join with a code.',
-      list: ['Heatmap, sprints and speed bands', 'No watch? Phone motion counts steps, load and impacts', 'Team matches with a join code'],
+    football: { color: '#3DDC84', big: 'Play.', title: 'Every match, mapped.',
+      text: 'Where you ran, how hard, and the final score.',
       visual: () => `<div class="card" aria-label="Example football match report">
           <div class="row"><span class="mono" style="color:var(--muted)">Football · 70 min</span><span class="mono" style="color:#3DDC84">Won</span></div>
           <div class="score">3–1</div><div class="label">Sunday five-a-side</div>
@@ -402,12 +392,11 @@
           </div>
           <div class="grid3"><div><b>6.8 km</b><span>Distance</span></div><div><b>14</b><span>Sprints</span></div><div><b>27.1</b><span>Top km/h</span></div></div>
         </div>` },
-    racket: { color: '#FFE14D', big: 'Rally.', title: 'Tennis, badminton and pickleball.',
-      text: 'Tap each point as it happens. Sets, games and the full score sheet land on your activity.',
-      list: ['Point-by-point scoring', 'Sets, games and tiebreaks', 'Score sheet saved to your activity'],
+    racket: { color: '#FFE14D', big: 'Rally.', title: 'Every point, kept.',
+      text: 'Tap the point. The score sheet writes itself.',
       visual: () => `<div class="card" aria-label="Example tennis score sheet">
-          <div class="row"><span class="mono" style="color:var(--muted)">Tennis · Singles</span><span class="mono" style="color:#FFE14D">Live</span></div>
-          <div class="score">6–4 · 3–2</div><div class="label">Set 2 · 30–15</div>
+          <div class="row"><span class="mono" style="color:var(--muted)">Tennis · Singles</span><span class="mono" style="color:#FFE14D">Set 2</span></div>
+          <div class="score">6–4 · 3–2</div><div class="label">30–15</div>
           <div class="sets">
             <div><span class="mono" style="color:var(--muted)">Set 1</span><span>You</span><span class="win">6</span></div>
             <div><span></span><span style="color:var(--muted)">Arjun</span><span style="color:var(--muted)">4</span></div>
@@ -425,7 +414,6 @@
     document.getElementById('s-big').textContent = s.big;
     document.getElementById('s-title').textContent = s.title;
     document.getElementById('s-text').textContent = s.text;
-    document.getElementById('s-list').innerHTML = s.list.map(l => `<li>${l}</li>`).join('');
     document.getElementById('s-visual').innerHTML = s.visual();
   }
   tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.sport)));
