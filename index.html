@@ -8,209 +8,177 @@
 <meta property="og:title" content="PolyAthlete">
 <meta property="og:description" content="Every workout is on air. Go live, get coached, know when to rest.">
 <meta property="og:image" content="https://polyathlete.live/img/dashboard.jpg?v=s23">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#F2F2EF">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #000;
-    --ink: #0E0F11;
-    --surface: #141518;
-    --surface-2: #1C1D21;
-    --text: #F4F5F7;
-    --muted: #9AA0AA;
-    --dim: #5E636C;
+    --bg: #F2F2EF;
+    --card: #FFFFFF;
+    --ink: #0B0B0C;
+    --ink-2: #16171A;
+    --muted: #6B6E74;
+    --line: #E3E3DE;
     --red: #FF3B2F;
-    --green: #3DDC84;
-    --amber: #FFB020;
-    --spectrum: linear-gradient(90deg, #FF3B3B, #FF9F1C, #FFE14D, #3DDC84, #22D3EE, #4F7CFF);
+    --volt: #D7FF3A;
+    --green: #1FA463;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   img, video { display: block; max-width: 100%; }
   a { color: inherit; }
-  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
-  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
-  .kicker { color: var(--red); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: pulse 2s ease-in-out infinite; flex: none; }
+  .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+  .display { font-family: Anton, "Inter Tight", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: .88; }
+  .eyebrow { font-weight: 800; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+
+  /* Floating pill nav */
+  .navbar { position: sticky; top: 14px; z-index: 20; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+  .pill { pointer-events: auto; display: flex; align-items: center; gap: 22px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 14px; padding: 8px 8px 8px 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.18); }
+  .brand { font-family: Anton, sans-serif; font-size: 20px; text-transform: uppercase; text-decoration: none; letter-spacing: .01em; display: flex; align-items: center; gap: 8px; }
+  .brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: block; animation: pulse 2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .3; } }
+  .pill nav { display: flex; gap: 18px; }
+  .pill nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .pill nav a:hover { color: var(--ink); }
+  .get { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 14px; border-radius: 10px; }
 
-  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 22px; font-weight: 600; text-decoration: none; border-radius: 4px; font-size: 15px; }
-  .btn-red { background: var(--red); color: #fff; }
-  .btn-red .arr { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: -6px -10px -6px 4px; background: rgba(0,0,0,.18); border-radius: 3px; }
-  .btn-ghost { background: var(--surface-2); color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 24px; border-radius: 12px; }
+  .btn.light { background: #fff; color: var(--ink); }
 
-  header { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 20px; letter-spacing: -.02em; }
-  .brand b { font-weight: 700; }
-  nav { display: flex; gap: 28px; }
-  nav a { text-decoration: none; color: var(--muted); font-size: 14px; }
-  nav a:hover { color: var(--text); }
-  .head-cta { font-size: 13px; padding: 10px 14px; }
+  /* Hero */
+  .hero { text-align: center; padding-top: 56px; overflow: hidden; }
+  .hero h1 { font-size: clamp(64px, 13.5vw, 196px); }
+  .hero .eyebrow { margin-top: 18px; font-size: clamp(14px, 1.6vw, 18px); }
+  .hero .cta { margin-top: 26px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .stage-phone { position: relative; width: min(340px, 78vw); margin: 56px auto 0; height: clamp(360px, 48vw, 520px); }
+  .device { position: absolute; inset: 0 0 auto 0; aspect-ratio: 720 / 1480; border-radius: 48px; background: #0B0B0C; padding: 10px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.45); }
+  .device video { width: 100%; height: 100%; object-fit: cover; border-radius: 38px; }
+  .sticker { position: absolute; z-index: 2; font-weight: 800; font-size: 14px; padding: 8px 12px; border-radius: 10px; box-shadow: 0 10px 24px -12px rgba(0,0,0,.35); white-space: nowrap; }
+  .sticker.s1 { background: var(--red); color: #fff; left: -64px; top: 64px; transform: rotate(-7deg); }
+  .sticker.s2 { background: var(--volt); color: var(--ink); right: -78px; top: 150px; transform: rotate(6deg); }
+  .sticker.s3 { background: #fff; color: var(--ink); left: -88px; top: 250px; transform: rotate(4deg); }
+  .sticker b { font-size: 22px; display: block; line-height: 1; }
 
-  .hero { padding: 56px 0 0; }
-  .hero h1 { font-size: clamp(56px, 12.2vw, 176px); line-height: .86; letter-spacing: -.055em; font-weight: 600; text-transform: uppercase; }
-  .hero h1 .air { color: var(--red); }
-  .hero-foot { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 40px; align-items: end; margin-top: 48px; padding-bottom: 56px; }
-  .live-pill { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
-  .hero-foot p { font-size: 18px; color: var(--muted); }
-  .hero-foot .cta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
-
-  .ticker { overflow: hidden; background: var(--ink); padding: 22px 0; }
-  .ticker-track { display: flex; gap: 48px; width: max-content; animation: scroll 40s linear infinite; }
-  .ticker span { font-size: 22px; font-weight: 600; letter-spacing: -.01em; text-transform: uppercase; color: var(--dim); white-space: nowrap; display: flex; align-items: center; gap: 48px; }
-  .ticker span::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
-  @keyframes scroll { to { transform: translateX(-50%); } }
-
+  /* Sections */
   section { padding: 120px 0; }
-  .sec-head { display: grid; grid-template-columns: 1fr minmax(0, 420px); gap: 40px; align-items: end; margin-bottom: 56px; }
-  h2 { font-size: clamp(40px, 6vw, 84px); line-height: .92; letter-spacing: -.045em; font-weight: 600; text-transform: uppercase; margin-top: 16px; }
-  .sec-head p { color: var(--muted); font-size: 17px; }
+  .center { text-align: center; }
+  h2.display { font-size: clamp(52px, 9vw, 128px); }
+  .lede { font-size: 19px; color: var(--muted); max-width: 36em; margin: 20px auto 0; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
+  .card { background: var(--card); border-radius: 24px; padding: 36px; text-align: left; }
+  .card .tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; padding: 6px 10px; border-radius: 8px; background: var(--bg); }
+  .card h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 38px; line-height: .95; margin-top: 22px; }
+  .card p { color: var(--muted); font-size: 17px; margin-top: 12px; }
+  .card.dark { background: var(--ink); color: #fff; }
+  .card.dark p, .card.dark li span { color: #A9ADB4; }
+  .card.dark .tag { background: var(--ink-2); color: #fff; }
+  .fine { color: var(--muted); font-size: 14px; margin-top: 18px; text-align: center; }
 
-  .phone { width: 100%; max-width: 300px; aspect-ratio: 720 / 1480; border-radius: 34px; overflow: hidden; background: var(--surface); outline: 6px solid var(--surface-2); outline-offset: -1px; }
-  .phone video { width: 100%; height: 100%; object-fit: cover; }
-
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
-  .tab { appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; padding: 12px 18px; border-radius: 4px; background: var(--surface); color: var(--muted); }
-  .tab[aria-selected="true"] { background: var(--sport, var(--red)); color: #000; }
-  .stage { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; background: var(--ink); border-radius: 8px; padding: 56px; min-height: 520px; }
-  .quiet .sec-head { margin-bottom: 24px; }
-  .quiet .tab { font-size: 13px; padding: 9px 14px; }
-  .stage .big { font-size: clamp(48px, 6.5vw, 92px); line-height: .85; letter-spacing: -.06em; font-weight: 700; text-transform: uppercase; color: var(--sport, var(--red)); }
-  .stage h3 { font-size: 28px; letter-spacing: -.02em; font-weight: 600; margin-top: 20px; }
-  .stage p { color: var(--muted); font-size: 17px; margin-top: 12px; max-width: 32em; }
-  .stage ul { list-style: none; margin-top: 24px; display: grid; gap: 10px; }
-  .stage li { display: flex; gap: 12px; align-items: baseline; }
-  .stage li::before { content: ""; width: 6px; height: 6px; border-radius: 1px; background: var(--sport, var(--red)); flex: none; transform: translateY(-2px); }
-  .stage-visual { width: 300px; display: flex; justify-content: center; }
-
-  .card { width: 300px; background: var(--surface); border-radius: 20px; padding: 22px; }
-  .card .row { display: flex; justify-content: space-between; align-items: baseline; }
-  .card .score { font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1; margin: 14px 0 4px; }
-  .card .label { color: var(--muted); font-size: 13px; }
-  .pitch { margin-top: 18px; aspect-ratio: 3 / 2; border-radius: 10px; background: #0c2a1a; position: relative; overflow: hidden; }
+  /* Sport tabs */
+  .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 36px; }
+  .tab { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 15px; padding: 11px 18px; border-radius: 999px; background: #fff; color: var(--muted); }
+  .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .sport { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; background: #fff; border-radius: 28px; padding: 48px 56px; margin-top: 24px; min-height: 560px; }
+  .sport .big { font-family: Anton, sans-serif; font-size: clamp(64px, 9vw, 132px); line-height: .88; text-transform: uppercase; }
+  .sport .big span { background: var(--sport, var(--red)); padding: 0 .12em; border-radius: .08em; color: var(--ink); }
+  .sport h3 { font-size: 26px; font-weight: 800; margin-top: 22px; letter-spacing: -.02em; }
+  .sport p { color: var(--muted); font-size: 18px; margin-top: 8px; }
+  .phone { width: 280px; aspect-ratio: 720 / 1480; border-radius: 40px; overflow: hidden; background: #0B0B0C; padding: 8px; }
+  .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 32px; }
+  .scard { width: 280px; background: var(--ink); color: #fff; border-radius: 24px; padding: 22px; }
+  .scard .row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #A9ADB4; }
+  .scard .score { font-family: Anton, sans-serif; font-size: 64px; line-height: 1; margin: 14px 0 4px; }
+  .scard .label { color: #A9ADB4; font-size: 13px; }
+  .pitch { margin-top: 16px; aspect-ratio: 3 / 2; border-radius: 12px; background: #0c2a1a; position: relative; overflow: hidden; }
   .pitch::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; }
   .pitch::after { content: ""; position: absolute; left: 50%; top: 8px; bottom: 8px; border-left: 1px solid rgba(255,255,255,.18); }
   .heat { position: absolute; border-radius: 50%; filter: blur(14px); }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-  .grid3 div { background: var(--surface-2); border-radius: 8px; padding: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .grid3 div { background: var(--ink-2); border-radius: 10px; padding: 10px; }
   .grid3 b { display: block; font-size: 18px; }
-  .grid3 span { color: var(--muted); font-size: 11px; }
-  .sets { margin-top: 16px; display: grid; gap: 6px; }
-  .sets div { display: grid; grid-template-columns: 54px 1fr auto; gap: 8px; font-size: 14px; background: var(--surface-2); border-radius: 6px; padding: 8px 10px; }
-  .sets .win { color: var(--sport); font-weight: 600; }
+  .grid3 span { color: #A9ADB4; font-size: 11px; }
+  .sets { margin-top: 14px; display: grid; gap: 6px; }
+  .sets div { display: grid; grid-template-columns: 50px 1fr auto; gap: 8px; font-size: 14px; background: var(--ink-2); border-radius: 8px; padding: 8px 10px; }
+  .sets .win { color: var(--volt); font-weight: 700; }
 
-  .rows { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 64px; align-items: center; }
-  .row-list { display: grid; gap: 4px; }
-  .frow { text-align: left; appearance: none; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 22px 24px; border-radius: 6px; display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; }
-  .frow .n { color: var(--dim); grid-row: span 2; font-family: "JetBrains Mono", monospace; font-size: 13px; padding-top: 6px; }
-  .frow b { font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--dim); transition: color .2s; }
-  .frow p { color: var(--muted); font-size: 15px; display: none; }
+  /* Feature rows */
+  .rows { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; margin-top: 56px; }
+  .row-list { display: grid; gap: 8px; }
+  .frow { text-align: left; appearance: none; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 18px 22px; border-radius: 18px; }
+  .frow b { font-family: Anton, sans-serif; font-weight: 400; font-size: 34px; text-transform: uppercase; color: #B9BBB5; line-height: 1; display: block; }
+  .frow p { color: var(--muted); font-size: 16px; margin-top: 10px; display: none; max-width: 34em; }
   .frow:hover b { color: var(--muted); }
-  .frow[aria-selected="true"] { background: var(--ink); }
-  .frow[aria-selected="true"] b { color: var(--text); }
-  .frow[aria-selected="true"] .n { color: var(--red); }
+  .frow[aria-selected="true"] { background: #fff; }
+  .frow[aria-selected="true"] b { color: var(--ink); }
   .frow[aria-selected="true"] p { display: block; }
-  .rows .phone { width: 300px; }
+  .more { display: inline-block; margin-top: 18px; font-weight: 700; }
 
-  .recovery { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-  .recovery ul { list-style: none; display: grid; gap: 18px; margin-top: 8px; }
-  .recovery li b { display: block; font-size: 18px; font-weight: 600; }
-  .recovery li span { color: var(--muted); }
+  /* Recovery */
+  .recovery { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .recovery .lede { margin: 20px 0 0; }
+  .points { list-style: none; display: grid; gap: 16px; margin-top: 32px; }
+  .points b { display: block; font-size: 18px; font-weight: 800; }
+  .points span { color: var(--muted); }
   .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .metric { background: var(--ink); border-radius: 14px; padding: 22px; }
-  .metric.wide { grid-column: span 2; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
-  .metric .mono { color: var(--muted); font-size: 11px; }
-  .metric .v { font-size: 44px; font-weight: 700; letter-spacing: -.04em; line-height: 1; margin-top: 12px; }
-  .metric .v small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
-  .metric .tag { font-size: 13px; margin-top: 6px; }
-  .ring { width: 132px; height: 132px; border-radius: 50%; background: conic-gradient(var(--green) 0 82%, var(--surface-2) 0); display: grid; place-items: center; }
-  .ring > div { width: 108px; height: 108px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; text-align: center; }
-  .ring b { font-size: 40px; letter-spacing: -.04em; line-height: 1; }
-  .ring span { font-size: 11px; color: var(--muted); }
-  .spark { margin-top: 14px; height: 36px; width: 100%; }
-  .body-map { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
-  .body-map span { font-size: 12px; padding: 5px 9px; border-radius: 3px; background: var(--surface-2); }
-  .body-map .sore { background: rgba(255,176,32,.16); color: var(--amber); }
+  .metric { background: #fff; border-radius: 22px; padding: 22px; }
+  .metric.wide { grid-column: span 2; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+  .metric .k { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .metric .v { font-family: Anton, sans-serif; font-size: 52px; line-height: 1; margin-top: 10px; }
+  .metric .v small { font-family: "Inter Tight", sans-serif; font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+  .ring { width: 128px; height: 128px; border-radius: 50%; background: conic-gradient(var(--green) 0 82%, var(--line) 0); display: grid; place-items: center; }
+  .ring > div { width: 104px; height: 104px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; }
+  .ring b { font-family: Anton, sans-serif; font-weight: 400; font-size: 44px; line-height: 1; }
+  .ring span { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .spark { margin-top: 12px; height: 34px; width: 100%; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .chips span { font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: var(--bg); }
+  .chips .sore { background: #FFE9C7; color: #8A5200; }
 
-  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .plan.ours { background: var(--red); color: #000; }
-  .plan.ours .kicker, .plan.ours .sub, .plan.ours li span { color: rgba(0,0,0,.72); }
-  .plan.ours li b { color: #000; }
-  .plan.ours li::before { color: #000; }
-  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-  .plan .kicker { margin-bottom: 14px; }
-  .plan .price { font-size: 32px; font-weight: 700; letter-spacing: -.03em; margin-top: 14px; }
-  .plan .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-  .plan.free { background: var(--red); color: #000; }
-  .plan.free .kicker, .plan.free .price small, .plan.free li span { color: rgba(0,0,0,.72); }
-  .plan.free li b { color: #000; }
-  .plan.free li::before { color: #000; }
-  .free-stamp { font-size: clamp(48px, 6vw, 88px); font-weight: 700; letter-spacing: -.05em; line-height: .9; text-transform: uppercase; color: var(--text); }
-  .free-stamp small { display: block; font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--muted); margin-top: 12px; }
-  .golive { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .gl { background: var(--ink); border-radius: 10px; padding: 36px; }
-  .gl h3 { font-size: 30px; letter-spacing: -.03em; font-weight: 600; margin-top: 16px; }
-  .gl p { color: var(--muted); font-size: 17px; margin-top: 10px; max-width: 26em; }
-  .plan { background: var(--ink); border-radius: 10px; padding: 36px; display: flex; flex-direction: column; }
-  .plan.pro { background: var(--surface); box-shadow: inset 0 0 0 1px rgba(255,59,47,.5); }
-  .plan h3 { font-size: 40px; letter-spacing: -.04em; font-weight: 600; text-transform: uppercase; line-height: 1; }
-  .plan .sub { color: var(--muted); margin-top: 8px; }
-  .plan ul { list-style: none; margin-top: 28px; display: grid; gap: 14px; }
-  .plan li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
-  .plan li::before { content: "✓"; color: var(--dim); font-weight: 700; }
-  .plan.pro li::before { color: var(--red); }
-  .plan li span { color: var(--muted); }
-  .plan li b { color: var(--text); font-weight: 600; }
-  .badge { display: inline-block; background: var(--red); color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 3px; margin-left: 12px; vertical-align: middle; letter-spacing: .1em; }
-  .trial { margin-top: 28px; background: rgba(255,59,47,.09); border-radius: 8px; padding: 18px 20px; }
-  .trial b { display: block; color: var(--text); }
-  .trial span { color: var(--muted); font-size: 14px; }
-  .plan .spacer { flex: 1; }
-  .fine { color: var(--dim); font-size: 13px; margin-top: 18px; }
+  /* AI */
+  .card ul { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
+  .card li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
+  .card li::before { content: "✓"; font-weight: 800; color: var(--red); }
+  .card li span { color: var(--muted); }
+  .card li b { color: inherit; }
+  .card.dark li b { color: #fff; }
 
-  .closing { background: var(--red); color: #000; padding: 120px 0; }
-  .closing h2 { color: #000; font-size: clamp(48px, 9vw, 132px); }
-  .closing .row { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; margin-top: 40px; }
-  .closing p { font-size: 18px; max-width: 34em; color: rgba(0,0,0,.75); }
-  .closing .btn { background: #000; color: #fff; }
-
-  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  footer a { color: var(--muted); }
-  .bar { height: 3px; background: var(--spectrum); }
+  /* Closing */
+  .closing { background: var(--ink); color: #fff; text-align: center; padding: 140px 0; }
+  .closing h2 { font-size: clamp(64px, 13vw, 190px); }
+  .closing p { color: #A9ADB4; font-size: 19px; margin-top: 20px; }
+  .closing .btn { margin-top: 32px; }
+  footer { background: var(--ink); color: #8A8E95; font-size: 14px; padding: 0 0 48px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid #222; padding-top: 28px; }
+  footer a { color: #8A8E95; }
 
   @media (max-width: 960px) {
-    nav { display: none; }
-    .hero-foot, .sec-head, .rows, .recovery, .plans, .closing .row { grid-template-columns: 1fr; }
-    .golive, .choice { grid-template-columns: 1fr; }
-    .stage { grid-template-columns: 1fr; padding: 32px 24px; min-height: 0; }
-    .stage-visual { width: 100%; }
-    .rows .phone { margin-inline: auto; width: min(300px, 100%); }
-    section { padding: 80px 0; }
+    .pill nav { display: none; }
+    .cards, .rows, .recovery { grid-template-columns: 1fr; }
+    .sport { grid-template-columns: 1fr; padding: 32px 24px; min-height: 0; justify-items: start; }
+    .rows .phone { margin-inline: auto; }
+    section { padding: 88px 0; }
+    .sticker.s1 { left: -24px; } .sticker.s2 { right: -24px; } .sticker.s3 { left: -30px; }
   }
-  @media (max-width: 520px) {
-    .head-cta { display: none; }
+  @media (max-width: 560px) {
     .metrics { grid-template-columns: 1fr; }
     .metric.wide { grid-column: auto; grid-template-columns: 1fr; }
-    .card { width: 100%; }
-    .plan { padding: 28px 22px; }
+    .scard, .phone { width: 100%; max-width: 300px; }
+    .card { padding: 28px 22px; }
+    .sticker { font-size: 12px; } .sticker b { font-size: 18px; }
+    .sticker.s1 { left: -8px; } .sticker.s2 { right: -8px; } .sticker.s3 { left: -12px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .ticker-track, .dot { animation: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .brand i { animation: none; } }
 </style>
 </head>
 <body>
-<div class="bar"></div>
-<header>
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="PolyAthlete home"><span class="dot"></span><span>poly<b>athlete</b></span></a>
+<div class="navbar">
+  <div class="pill">
+    <a class="brand" href="/" aria-label="PolyAthlete home"><i></i>PolyAthlete</a>
     <nav aria-label="Sections">
       <a href="#live">Live</a>
       <a href="#sports">Train</a>
@@ -218,42 +186,42 @@
       <a href="#recovery">Recovery</a>
       <a href="#ai">AI</a>
     </nav>
-    <a class="btn btn-red head-cta beta" href="#">Ask for beta access</a>
+    <a class="get beta" href="#">Get the beta</a>
   </div>
-</header>
+</div>
 
 <main>
-  <div class="wrap hero">
-    <span class="mono live-pill"><span class="dot"></span>Android beta</span>
-    <h1 style="margin-top:28px">Every<br>workout<br>is <span class="air">on air.</span></h1>
-    <div class="hero-foot">
-      <div></div>
-      <div>
-        <p>Go live on PolyAthlete and on YouTube, from one app. Jock writes the plan. Every session counts toward something.</p>
-        <div class="cta">
-          <a class="btn btn-red beta" href="#">Ask for beta access <span class="arr">→</span></a>
-          <a class="btn btn-ghost" href="#sports">See it in action</a>
-        </div>
+  <div class="hero">
+    <div class="wrap">
+      <h1 class="display">Every workout<br>is on air</h1>
+      <p class="eyebrow">The live training app · Android beta</p>
+      <div class="cta">
+        <a class="btn beta" href="#">Ask for beta access →</a>
+        <a class="btn light" href="/features/">See every feature</a>
       </div>
+    </div>
+    <div class="stage-phone">
+      <span class="sticker s1">● LIVE</span>
+      <span class="sticker s2"><b>82</b>Readiness</span>
+      <span class="sticker s3">"Ease today." — Jock</span>
+      <div class="device"><video src="video/dashboard.mp4?v=s23" poster="video/dashboard.jpg?v=s23" muted loop playsinline autoplay preload="auto" aria-label="Live dashboard: pace, heart rate, live location and a strength session"></video></div>
     </div>
   </div>
 
-
-  <section id="live" style="padding-bottom:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="mono kicker">One app, two ways live</span><h2>Go live.<br>Everywhere.</h2></div>
-        <p>One tap starts the workout. Your followers watch it here, and your camera can stream it to YouTube at the same time.</p>
-      </div>
-      <div class="golive">
-        <div class="gl">
-          <span class="mono" style="color:var(--red)">● On PolyAthlete</span>
-          <h3>Your people, tuned in.</h3>
+  <section id="live">
+    <div class="wrap center">
+      <p class="eyebrow">One app, two ways live</p>
+      <h2 class="display" style="margin-top:14px">Go live.<br>Everywhere.</h2>
+      <p class="lede">One tap starts the workout. Your followers watch it here, and your camera can stream it to YouTube at the same time.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="tag" style="color:var(--red)">● On PolyAthlete</span>
+          <h3>Your people,<br>tuned in.</h3>
           <p>Map, pace and heart rate, live to your followers. Cheers land mid-session.</p>
         </div>
-        <div class="gl">
-          <span class="mono" style="color:var(--red)">▶ On YouTube</span>
-          <h3>Your channel, your camera.</h3>
+        <div class="card dark">
+          <span class="tag">▶ On YouTube</span>
+          <h3>Your channel,<br>your camera.</h3>
           <p>Stream straight from the app with your stats on screen. No extra gear, no second app.</p>
         </div>
       </div>
@@ -261,12 +229,9 @@
     </div>
   </section>
 
-  <section id="sports" class="quiet">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="mono kicker">However you train</span></div>
-        <p>Phone or watch. It all goes live.</p>
-      </div>
+  <section id="sports" style="padding-top:0">
+    <div class="wrap center">
+      <p class="eyebrow">However you train</p>
       <div class="tabs" role="tablist" aria-label="Sports">
         <button class="tab" role="tab" data-sport="run" aria-selected="true">Run</button>
         <button class="tab" role="tab" data-sport="ride" aria-selected="false">Ride</button>
@@ -275,31 +240,35 @@
         <button class="tab" role="tab" data-sport="football" aria-selected="false">Football</button>
         <button class="tab" role="tab" data-sport="racket" aria-selected="false">Racket</button>
       </div>
-      <div class="stage" role="tabpanel" aria-live="polite">
+      <div class="sport" role="tabpanel" aria-live="polite" style="text-align:left">
         <div>
-          <div class="big" id="s-big">Run.</div>
-          <h3 id="s-title">Live pace, splits and cheers.</h3>
+          <div class="big"><span id="s-big">Run.</span></div>
+          <h3 id="s-title"></h3>
           <p id="s-text"></p>
         </div>
-        <div class="stage-visual" id="s-visual"></div>
+        <div id="s-visual"></div>
       </div>
     </div>
   </section>
 
   <section id="features" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head">
-        <div><span class="mono kicker">Inside the app</span><h2>Train live,<br>together.</h2></div>
-        <p>Friends watch. Jock plans. Every session counts. <a href="/features/" style="color:var(--text)">Every feature, in detail →</a></p>
+      <div class="center">
+        <p class="eyebrow">Inside the app</p>
+        <h2 class="display" style="margin-top:14px">Train live,<br>together.</h2>
+        <p class="lede">Friends watch. Jock plans. Every session counts.</p>
       </div>
       <div class="rows">
-        <div class="row-list" role="tablist" aria-label="Features">
-          <button class="frow" role="tab" aria-selected="true" data-clip="observatory"><span class="n">01</span><b>Go live</b><p>Start a workout and your people tune in, cheering in real time. The same tap can stream your camera to YouTube.</p></button>
-          <button class="frow" role="tab" aria-selected="false" data-clip="jock"><span class="n">02</span><b>Ask Jock</b><p>Tell your coach the goal. Get a plan with dates on it.</p></button>
-          <button class="frow" role="tab" aria-selected="false" data-clip="workout"><span class="n">03</span><b>Set a goal</b><p>A goal becomes a two-week programme that adjusts as you do.</p></button>
-          <button class="frow" role="tab" aria-selected="false" data-clip="report"><span class="n">04</span><b>See how you did</b><p>Every planned session, graded. What worked, what drifted, what’s next.</p></button>
-          <button class="frow" role="tab" aria-selected="false" data-clip="groupruns"><span class="n">05</span><b>Find your crew</b><p>Who’s live, who’s nearby, and races you can watch.</p></button>
-          <button class="frow" role="tab" aria-selected="false" data-clip="share"><span class="n">06</span><b>Share it</b><p>Posters worth posting.</p></button>
+        <div>
+          <div class="row-list" role="tablist" aria-label="Features">
+            <button class="frow" role="tab" aria-selected="true" data-clip="observatory"><b>Go live</b><p>Start a workout and your people tune in, cheering in real time. The same tap can stream your camera to YouTube.</p></button>
+            <button class="frow" role="tab" aria-selected="false" data-clip="jock"><b>Ask Jock</b><p>Tell your coach the goal. Get a plan with dates on it.</p></button>
+            <button class="frow" role="tab" aria-selected="false" data-clip="workout"><b>Set a goal</b><p>A goal becomes a two-week programme that adjusts as you do.</p></button>
+            <button class="frow" role="tab" aria-selected="false" data-clip="report"><b>See how you did</b><p>Every planned session, graded. What worked, what drifted, what’s next.</p></button>
+            <button class="frow" role="tab" aria-selected="false" data-clip="groupruns"><b>Find your crew</b><p>Who’s live, who’s nearby, and races you can watch.</p></button>
+            <button class="frow" role="tab" aria-selected="false" data-clip="share"><b>Share it</b><p>Posters worth posting.</p></button>
+          </div>
+          <a class="more" href="/features/">Every feature, in detail →</a>
         </div>
         <div class="phone"><video id="row-video" data-src="video/observatory.mp4?v=s23" poster="video/observatory.jpg?v=s23" muted loop playsinline preload="none" aria-label="App screen for the selected feature"></video></div>
       </div>
@@ -309,10 +278,10 @@
   <section id="recovery" style="padding-top:0">
     <div class="wrap recovery">
       <div>
-        <span class="mono kicker">Recovery</span>
-        <h2>Rest is<br>training too.</h2>
-        <p style="color:var(--muted);font-size:17px;margin:24px 0 32px;max-width:32em">PolyAthlete brings together your recovery data from every source: your watch, Health Connect, your workouts and your morning check-in. It keeps a recovery journal, tracks pain over time, and accommodates your recovery when it plans your workouts.</p>
-        <ul>
+        <p class="eyebrow">Recovery</p>
+        <h2 class="display" style="margin-top:14px">Rest is<br>training too.</h2>
+        <p class="lede">PolyAthlete brings together your recovery data from every source: your watch, Health Connect, your workouts and your morning check-in. It keeps a recovery journal, tracks pain over time, and accommodates your recovery when it plans your workouts.</p>
+        <ul class="points">
           <li><b>Every data source</b><span>Sleep, HRV and resting heart rate from Health Connect, plus every workout you record.</span></li>
           <li><b>Recovery journal and pain tracking</b><span>A 20-second morning check-in, a body map for anything that hurts, and a pain check after each workout.</span></li>
           <li><b>Performance and load</b><span>Every session adds to your training load, measured against what you're used to.</span></li>
@@ -322,49 +291,48 @@
       <div class="metrics" aria-label="Example recovery metrics">
         <div class="metric wide">
           <div class="ring"><div><div><b>82</b><br><span>Readiness</span></div></div></div>
-          <div><span class="mono">Today</span><div style="font-size:20px;font-weight:600;margin-top:8px">Ready to train</div><div class="tag" style="color:var(--muted)">Tempo run stays as planned. Sleep 7h 40m, soreness low.</div></div>
+          <div><span class="k">Today</span><div style="font-size:22px;font-weight:800;margin-top:6px">Ready to train</div><div class="muted" style="font-size:14px;margin-top:4px">Tempo run stays as planned. Sleep 7h 40m, soreness low.</div></div>
         </div>
         <div class="metric">
-          <span class="mono">HRV</span>
+          <span class="k">HRV</span>
           <div class="v">68<small>ms</small></div>
-          <div class="tag" style="color:var(--green)">Above baseline</div>
-          <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#3DDC84" stroke-width="2" points="0,26 15,24 30,28 45,20 60,22 75,16 90,18 105,10 120,8"/></svg>
+          <div style="color:var(--green);font-weight:700;font-size:14px;margin-top:4px">Above baseline</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#1FA463" stroke-width="2.5" points="0,26 15,24 30,28 45,20 60,22 75,16 90,18 105,10 120,8"/></svg>
         </div>
         <div class="metric">
-          <span class="mono">Resting HR</span>
+          <span class="k">Resting HR</span>
           <div class="v">48<small>bpm</small></div>
-          <div class="tag" style="color:var(--muted)">Steady this week</div>
-          <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#9AA0AA" stroke-width="2" points="0,18 15,20 30,17 45,19 60,18 75,20 90,18 105,19 120,18"/></svg>
+          <div class="muted" style="font-weight:700;font-size:14px;margin-top:4px">Steady this week</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#9A9D96" stroke-width="2.5" points="0,18 15,20 30,17 45,19 60,18 75,20 90,18 105,19 120,18"/></svg>
         </div>
         <div class="metric wide" style="display:block">
-          <span class="mono">After yesterday's match</span>
-          <div class="body-map"><span class="sore">Left calf · mild</span><span>Knees</span><span>Hamstrings</span><span>Lower back</span><span>Shoulders</span></div>
+          <span class="k">After yesterday's match</span>
+          <div class="chips"><span class="sore">Left calf · mild</span><span>Knees</span><span>Hamstrings</span><span>Lower back</span><span>Shoulders</span></div>
         </div>
       </div>
     </div>
   </section>
 
   <section id="ai" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="mono kicker">Jock's AI</span><h2>Your AI,<br>your choice.</h2></div>
-        <p>Jock can run on our AI provider, or on yours. Every feature works the same either way.</p>
-      </div>
-      <div class="choice">
-        <div class="plan ours">
-          <span class="mono kicker">Option 1</span>
+    <div class="wrap center">
+      <p class="eyebrow">Jock's AI</p>
+      <h2 class="display" style="margin-top:14px">Your AI,<br>your choice.</h2>
+      <p class="lede">Jock can run on our AI provider, or on yours. Every feature works the same either way.</p>
+      <div class="cards">
+        <div class="card dark">
+          <span class="tag">Option 1</span>
           <h3>Use ours</h3>
-          <p class="sub">Nothing to set up. Jock is ready the moment you sign in.</p>
+          <p>Nothing to set up. Jock is ready the moment you sign in.</p>
           <ul>
             <li><span><b>Ready to go</b>, no account or key needed</span></li>
             <li><span><b>Knows your training:</b> workouts, goals and recovery</span></li>
             <li><span><b>Plans, questions and chats</b>, all in the app</span></li>
           </ul>
         </div>
-        <div class="plan">
-          <span class="mono kicker">Option 2</span>
+        <div class="card">
+          <span class="tag">Option 2</span>
           <h3>Bring your own</h3>
-          <p class="sub">Already use an AI provider? Plug in your own API key and Jock runs on it.</p>
+          <p>Already use an AI provider? Plug in your own API key and Jock runs on it.</p>
           <ul>
             <li><span><b>Claude, OpenAI or Gemini</b>, with the model you pick</span></li>
             <li><span><b>Uses your API credits</b>, not a Claude.ai or ChatGPT subscription</span></li>
@@ -378,12 +346,10 @@
 
   <section class="closing">
     <div class="wrap">
-      <span class="mono">Android beta</span>
-      <h2 style="margin-top:16px">Join<br>the team.</h2>
-      <div class="row">
-        <p>Train together, even alone. The Android beta is open.</p>
-        <a class="btn beta" href="#">Ask for beta access →</a>
-      </div>
+      <p class="eyebrow" style="color:#A9ADB4">Android beta</p>
+      <h2 class="display" style="margin-top:14px">Join<br>the team</h2>
+      <p>Train together, even alone. The Android beta is open.</p>
+      <a class="btn light beta" href="#">Ask for beta access →</a>
     </div>
   </section>
 </main>
@@ -402,25 +368,21 @@
   document.querySelectorAll('a.beta').forEach(a => { a.href = BETA; });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
   const clip = (name, label) => `<div class="phone"><video src="video/${name}.mp4?v=s23" poster="video/${name}.jpg?v=s23" muted loop playsinline ${reduce ? '' : 'autoplay'} preload="none" aria-label="${label}"></video></div>`;
 
   const SPORTS = {
-    run: { color: '#FF3B2F', big: 'Run.', title: 'Every split, live.',
-      text: 'Your pace on their screen. Their cheers in your ear.',
+    run: { color: '#FF6A5F', big: 'Run.', title: 'Every split, live.', text: 'Your pace on their screen. Their cheers in your ear.',
       visual: () => clip('stats', 'Live pace, heart rate and cadence charts, then splits') },
-    ride: { color: '#FFB020', big: 'Ride.', title: 'Every climb, shared.',
-      text: 'Speed, route and elevation, as it happens.',
+    ride: { color: '#FFC24D', big: 'Ride.', title: 'Every climb, shared.', text: 'Speed, route and elevation, as it happens.',
       visual: () => clip('multisport', 'Live ride and swim broadcasts alongside runs') },
-    swim: { color: '#22D3EE', big: 'Swim.', title: 'Every length counts.',
-      text: 'Pace and laps, logged and shared.',
+    swim: { color: '#7FE3F2', big: 'Swim.', title: 'Every length counts.', text: 'Pace and laps, logged and shared.',
       visual: () => clip('multisport', 'Live ride and swim broadcasts alongside runs') },
-    lift: { color: '#A78BFA', big: 'Lift.', title: 'Every set, seen.',
-      text: 'Routines, programs and rest, with friends watching the bar.',
+    lift: { color: '#C7B8FF', big: 'Lift.', title: 'Every set, seen.', text: 'Routines, programs and rest, with friends watching the bar.',
       visual: () => clip('dashboard', 'Live dashboard showing a run and a strength session') },
-    football: { color: '#3DDC84', big: 'Play.', title: 'Every match, mapped.',
-      text: 'Where you ran, how hard, and the final score.',
-      visual: () => `<div class="card" aria-label="Example football match report">
-          <div class="row"><span class="mono" style="color:var(--muted)">Football · 70 min</span><span class="mono" style="color:#3DDC84">Won</span></div>
+    football: { color: '#D7FF3A', big: 'Play.', title: 'Every match, mapped.', text: 'Where you ran, how hard, and the final score.',
+      visual: () => `<div class="scard" aria-label="Example football match report">
+          <div class="row"><span>Football · 70 min</span><span style="color:#D7FF3A">Won</span></div>
           <div class="score">3–1</div><div class="label">Sunday five-a-side</div>
           <div class="pitch">
             <div class="heat" style="left:52%;top:30%;width:70px;height:60px;background:rgba(255,59,47,.85)"></div>
@@ -429,20 +391,18 @@
           </div>
           <div class="grid3"><div><b>6.8 km</b><span>Distance</span></div><div><b>14</b><span>Sprints</span></div><div><b>27.1</b><span>Top km/h</span></div></div>
         </div>` },
-    racket: { color: '#FFE14D', big: 'Rally.', title: 'Every point, kept.',
-      text: 'Tap the point. The score sheet writes itself.',
-      visual: () => `<div class="card" aria-label="Example tennis score sheet">
-          <div class="row"><span class="mono" style="color:var(--muted)">Tennis · Singles</span><span class="mono" style="color:#FFE14D">Set 2</span></div>
+    racket: { color: '#FFE14D', big: 'Rally.', title: 'Every point, kept.', text: 'Tap the point. The score sheet writes itself.',
+      visual: () => `<div class="scard" aria-label="Example tennis score sheet">
+          <div class="row"><span>Tennis · Singles</span><span style="color:#FFE14D">Set 2</span></div>
           <div class="score">6–4 · 3–2</div><div class="label">30–15</div>
           <div class="sets">
-            <div><span class="mono" style="color:var(--muted)">Set 1</span><span>You</span><span class="win">6</span></div>
-            <div><span></span><span style="color:var(--muted)">Arjun</span><span style="color:var(--muted)">4</span></div>
-            <div><span class="mono" style="color:var(--muted)">Set 2</span><span>You</span><span class="win">3</span></div>
-            <div><span></span><span style="color:var(--muted)">Arjun</span><span style="color:var(--muted)">2</span></div>
+            <div><span style="color:#A9ADB4">Set 1</span><span>You</span><span class="win">6</span></div>
+            <div><span></span><span style="color:#A9ADB4">Arjun</span><span style="color:#A9ADB4">4</span></div>
+            <div><span style="color:#A9ADB4">Set 2</span><span>You</span><span class="win">3</span></div>
+            <div><span></span><span style="color:#A9ADB4">Arjun</span><span style="color:#A9ADB4">2</span></div>
           </div>
         </div>` },
   };
-
   const tabs = document.querySelectorAll('.tab');
   function show(key) {
     const s = SPORTS[key];
