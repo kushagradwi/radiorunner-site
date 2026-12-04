@@ -109,6 +109,19 @@
   .brand img { height: 22px; width: auto; display: block; }
   .lt { font-weight: 300; }
   .intro h1, .num, .feat h2, .step h3, .plan h3, .closing h2 { font-family: Manrope, system-ui, sans-serif !important; font-weight: 800 !important; text-transform: none !important; letter-spacing: -.05em !important; line-height: .95 !important; }
+  .company { padding: 120px 0; text-align: center; scroll-margin-top: 80px; }
+  .company h2 { font-size: clamp(48px, 8vw, 112px); }
+  .co-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; text-align: left; }
+  .co { background: var(--card, #fff); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; scroll-margin-top: 90px; }
+  .co .tag { align-self: flex-start; font-weight: 800; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 10px; border-radius: 8px; background: var(--bg, #F2F2EF); }
+  .co h3 { font-weight: 800; font-size: 30px; letter-spacing: -.04em; line-height: 1; margin-top: 18px; }
+  .co p { color: var(--muted, #6B6E74); margin-top: 10px; font-size: 16px; }
+  .co ul { list-style: none; margin: 18px 0 24px; display: grid; gap: 10px; font-size: 15px; }
+  .co li { color: var(--muted, #6B6E74); }
+  .co li b { color: var(--ink, #0B0B0C); }
+  .co li a { color: var(--ink, #0B0B0C); }
+  .co .btn { margin-top: auto; align-self: flex-start; font-size: 15px; padding: 13px 18px; }
+  @media (max-width: 1000px) { .co-grid { grid-template-columns: 1fr; } .company { padding: 88px 0; } }
 </style>
 </head>
 <body>
@@ -116,11 +129,12 @@
   <div class="pill">
     <a class="brand" href="/" aria-label="PolyAthlete home"><img src="/img/wordmark-black.png" alt="polyathlete" width="123" height="22"></a>
     <nav aria-label="Site">
-      <a href="/#live">Live</a>
-      <a href="/#sports">Train</a>
-      <a href="/features/" aria-current="page">Features</a>
-      <a href="/#recovery">Recovery</a>
-      <a href="/#ai">AI</a>
+      <a href="/features/" aria-current="page">Product</a>
+      <a href="/#community">Community</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#partnerships">Partnerships</a>
+      <a href="/#contribute">Contribute</a>
+      <a href="/#inquiries">Inquiries</a>
     </nav>
     <a class="get beta" href="#">Get the beta</a>
   </div>
@@ -414,6 +428,51 @@
             <li>Encrypted on our servers and never shown again</li>
             <li>Remove the key any time to switch back to ours</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="company" id="work-with-us">
+    <div class="wrap">
+      <p class="eyebrow">Work with us</p>
+      <h2 class="head" style="margin-top:14px"><span class="lt">Build it</span><br>with us.</h2>
+      <div class="co-grid">
+        <div class="co" id="partnerships">
+          <span class="tag">Partnerships</span>
+          <h3>Partner with PolyAthlete</h3>
+          <p>Put your athletes, events and gear in front of people who train live, every day.</p>
+          <ul>
+            <li><b>Clubs and crews</b>: host group sessions and broadcast them to your members.</li>
+            <li><b>Races and events</b>: let spectators follow every athlete on the course map.</li>
+            <li><b>Gyms and coaches</b>: plan, stream and review sessions with the people you train.</li>
+            <li><b>Brands and wearables</b>: device integrations, challenges and sponsored events.</li>
+          </ul>
+          <a class="btn" href="mailto:support@polyathlete.live?subject=Partnership%20with%20PolyAthlete">Talk partnerships →</a>
+        </div>
+        <div class="co" id="contribute">
+          <span class="tag">Contribute</span>
+          <h3>Help shape it</h3>
+          <p>PolyAthlete is in beta. The people training with it decide what it becomes.</p>
+          <ul>
+            <li><b>Test the beta</b>: train with it and tell us what works and what doesn't.</li>
+            <li><b>Report bugs</b> and suggest features, big or small.</li>
+            <li><b>Go live</b>: athletes and creators who stream their training, we'd love to feature you.</li>
+            <li><b>Build with us</b>: engineers, designers and coaches who want to help.</li>
+          </ul>
+          <a class="btn" href="mailto:support@polyathlete.live?subject=I%27d%20like%20to%20contribute">Get involved →</a>
+        </div>
+        <div class="co" id="inquiries">
+          <span class="tag">Inquiries</span>
+          <h3>Get in touch</h3>
+          <p>Questions about the app, your account or your data? We read everything.</p>
+          <ul>
+            <li><b>Support</b>: <a href="mailto:support@polyathlete.live">support@polyathlete.live</a></li>
+            <li><b>Press and media</b>: <a href="mailto:support@polyathlete.live?subject=Press%20inquiry">support@polyathlete.live</a></li>
+            <li><b>Privacy and data</b>: <a href="mailto:privacy@polyathlete.live">privacy@polyathlete.live</a></li>
+            <li><b>Delete your account</b>: <a href="/delete-account">polyathlete.live/delete-account</a></li>
+          </ul>
+          <a class="btn" href="mailto:support@polyathlete.live?subject=Inquiry">Send an inquiry →</a>
         </div>
       </div>
     </div>
