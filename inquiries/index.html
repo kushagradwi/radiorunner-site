@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inquiries · PolyAthlete</title>
+<meta name="description" content="Contact PolyAthlete: support, press, partnerships, privacy and account deletion.">
+<meta property="og:title" content="PolyAthlete inquiries">
+<meta property="og:description" content="Contact PolyAthlete: support, press, partnerships, privacy and account deletion.">
+<meta property="og:image" content="https://polyathlete.live/img/dashboard.jpg?v=s23">
+<meta name="theme-color" content="#F2F2EF">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2F2EF; --card: #FFFFFF; --ink: #0B0B0C; --ink-2: #16171A;
+    --muted: #6B6E74; --line: #E3E3DE; --red: #FF3B2F; --volt: #D7FF3A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: Manrope, system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; }
+  .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+  .mono { font-weight: 800; font-size: 13px; letter-spacing: .03em; text-transform: uppercase; }
+  .kicker { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 24px; border-radius: 12px; }
+
+  .navbar { position: sticky; top: 14px; z-index: 20; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+  .pill { pointer-events: auto; display: flex; align-items: center; gap: 22px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 14px; padding: 8px 8px 8px 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.18); }
+  .brand { font-family: Manrope, sans-serif; font-size: 20px; text-transform: uppercase; text-decoration: none; letter-spacing: .01em; display: flex; align-items: center; gap: 8px; }
+  .brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: block; }
+  .pill nav { display: flex; gap: 18px; }
+  .pill nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .pill nav a:hover, .pill nav a[aria-current] { color: var(--ink); }
+  .get { display: inline-flex; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 14px; border-radius: 10px; }
+
+  .intro { padding: 72px 0 32px; text-align: center; }
+  .intro h1 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(60px, 12vw, 176px); line-height: .88; margin-top: 18px; }
+  .intro h1 span { color: var(--ink); }
+  .intro p { color: var(--muted); font-size: 19px; max-width: 36em; margin: 24px auto 0; }
+
+  .jump { padding: 10px 0; }
+  .jump .wrap { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; justify-content: center; flex-wrap: wrap; }
+  .jump a { flex: none; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--muted); box-shadow: 0 4px 14px -10px rgba(0,0,0,.3); }
+  .jump a:hover { background: var(--ink); color: #fff; }
+
+  .feat { padding: 104px 0; scroll-margin-top: 90px; }
+  .feat + .feat { padding-top: 24px; }
+  .feat-head { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; }
+  .num { font-family: Manrope, sans-serif; font-size: 56px; line-height: 1; color: #C9CBC4; }
+  .feat h2 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(46px, 7vw, 104px); line-height: .9; margin-top: 12px; }
+  .lead { font-size: 20px; line-height: 1.5; max-width: 40em; margin-top: 24px; }
+  .lead + .lead { color: var(--muted); font-size: 17px; margin-top: 12px; }
+  .details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0 144px; }
+  .d { background: var(--card); border-radius: 20px; padding: 26px 24px; }
+  .d h3 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+  .d p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0 144px; }
+  .step { background: var(--ink); color: #fff; border-radius: 20px; padding: 24px; }
+  .step .mono { color: var(--volt); font-size: 12px; }
+  .step h3 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1; margin-top: 12px; }
+  .step p { color: #A9ADB4; font-size: 14px; margin-top: 8px; }
+
+  .plans { display: grid; gap: 16px; margin: 40px 0 0 144px; }
+  .plans.two { grid-template-columns: 1fr 1fr; }
+  .plan { background: var(--card); border-radius: 24px; padding: 34px; }
+  .plan .mono { display: inline-block; background: var(--bg); padding: 6px 10px; border-radius: 8px; }
+  .plan h3 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 40px; line-height: .95; margin-top: 18px; }
+  .plan .who { color: var(--muted); margin-top: 10px; font-size: 16px; }
+  .plan ul { list-style: none; margin-top: 22px; display: grid; gap: 10px; font-size: 15px; }
+  .plan li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+  .plan li::before { content: "✓"; color: var(--red); font-weight: 800; }
+  .plan.ours { background: var(--ink); color: #fff; }
+  .plan.ours .mono { background: var(--ink-2); color: #fff; }
+  .plan.ours .who, .plan.ours li { color: #C9CDD4; }
+
+  .note { margin: 20px 0 0 144px; color: var(--muted); font-size: 14px; max-width: 60em; }
+
+  .closing { background: var(--ink); color: #fff; text-align: center; padding: 140px 0; margin-top: 72px; }
+  .closing .mono { color: #A9ADB4; }
+  .closing h2 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 13vw, 190px); line-height: .88; }
+  .closing .row { display: flex; flex-direction: column; align-items: center; gap: 28px; margin-top: 20px; }
+  .closing p { font-size: 19px; color: #A9ADB4; }
+  .closing .btn { background: #fff; color: var(--ink); }
+  footer { background: var(--ink); color: #8A8E95; font-size: 14px; padding: 0 0 48px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid #222; padding-top: 28px; }
+  footer a { color: #8A8E95; }
+
+  @media (max-width: 960px) {
+    .pill nav { display: none; }
+    .jump { position: static; }
+    .jump .wrap { justify-content: flex-start; flex-wrap: nowrap; }
+    .feat-head { grid-template-columns: 1fr; gap: 0; }
+    .details, .flow, .note, .plans { margin-left: 0; }
+    .details, .flow { grid-template-columns: 1fr 1fr; }
+    .plans.two { grid-template-columns: 1fr; }
+    .feat { padding: 72px 0; }
+  }
+  @media (max-width: 560px) {
+    .details, .flow { grid-template-columns: 1fr; }
+    .plan { padding: 28px 22px; }
+  }
+  /* Type matched to the PolyAthlete wordmark: light + extra-bold geometric lowercase */
+  body { font-family: Manrope, system-ui, sans-serif; }
+  .brand img { height: 22px; width: auto; display: block; }
+  .lt { font-weight: 300; }
+  .intro h1, .num, .feat h2, .step h3, .plan h3, .closing h2 { font-family: Manrope, system-ui, sans-serif !important; font-weight: 800 !important; text-transform: none !important; letter-spacing: -.05em !important; line-height: .95 !important; }
+  .company { padding: 120px 0; text-align: center; scroll-margin-top: 80px; }
+  .company h2 { font-size: clamp(48px, 8vw, 112px); }
+  .co-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; text-align: left; }
+  .co { background: var(--card, #fff); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; scroll-margin-top: 90px; }
+  .co .tag { align-self: flex-start; font-weight: 800; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 10px; border-radius: 8px; background: var(--bg, #F2F2EF); }
+  .co h3 { font-weight: 800; font-size: 30px; letter-spacing: -.04em; line-height: 1; margin-top: 18px; }
+  .co p { color: var(--muted, #6B6E74); margin-top: 10px; font-size: 16px; }
+  .co ul { list-style: none; margin: 18px 0 24px; display: grid; gap: 10px; font-size: 15px; }
+  .co li { color: var(--muted, #6B6E74); }
+  .co li b { color: var(--ink, #0B0B0C); }
+  .co li a { color: var(--ink, #0B0B0C); }
+  .co .btn { margin-top: auto; align-self: flex-start; font-size: 15px; padding: 13px 18px; }
+  @media (max-width: 1000px) { .co-grid { grid-template-columns: 1fr; } .company { padding: 88px 0; } }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
+  .btn.light { background: #fff; color: var(--ink); }
+  .faq { margin: 40px 0 0 144px; display: grid; gap: 10px; }
+  .faq details { background: var(--card); border-radius: 18px; padding: 20px 24px; }
+  .faq summary { font-weight: 800; font-size: 18px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; float: right; color: var(--muted); }
+  .faq details[open] summary::after { content: "–"; }
+  .faq p { color: var(--muted); margin-top: 10px; }
+  .contacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0 144px; }
+  .contact { background: var(--card); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .contact h3 { font-size: 18px; font-weight: 800; }
+  .contact p { color: var(--muted); font-size: 15px; }
+  .contact a.mail { font-weight: 700; margin-top: auto; word-break: break-all; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0 144px; }
+  @media (max-width: 960px) { .faq, .contacts, .steps { margin-left: 0; } .contacts, .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="navbar">
+  <div class="pill">
+    <a class="brand" href="/" aria-label="PolyAthlete home"><img src="/img/wordmark-black.png" alt="polyathlete" width="123" height="22"></a>
+    <nav aria-label="Site">
+      <a href="/features/">Product</a>
+      <a href="/community/">Community</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/partnerships/">Partnerships</a>
+      <a href="/contribute/">Contribute</a>
+      <a href="/inquiries/" aria-current="page">Inquiries</a>
+    </nav>
+    <a class="get beta" href="#">Get the beta</a>
+  </div>
+</div>
+
+
+<main>
+  <div class="wrap intro">
+    <span class="mono kicker">Inquiries</span>
+    <h1><span class="lt">Get</span><br>in touch.</h1>
+    <p>Questions about the app, your account or your data? We read everything.</p>
+    <div class="cta-row"><a class="btn" href="mailto:support@polyathlete.live?subject=Inquiry">Send an inquiry →</a></div>
+  </div>
+  <section class="feat">
+    <div class="wrap">
+      <div class="feat-head">
+        <span class="num">01</span>
+        <div>
+          <span class="mono kicker">Contacts</span>
+          <h2><span class="lt">Who to</span><br>write to.</h2>
+
+        </div>
+      </div>
+      <div class="contacts">
+        <div class="contact"><h3>Support</h3><p>Help with the app, your account or a bug.</p><a class="mail" href="mailto:support@polyathlete.live">support@polyathlete.live</a></div>
+        <div class="contact"><h3>Press and media</h3><p>Interviews, stories and assets.</p><a class="mail" href="mailto:support@polyathlete.live?subject=Press%20inquiry">support@polyathlete.live</a></div>
+        <div class="contact"><h3>Partnerships</h3><p>Clubs, events, gyms, coaches and brands.</p><a class="mail" href="/partnerships/">See partnerships →</a></div>
+        <div class="contact"><h3>Privacy and data</h3><p>Your data, how it is used, and your rights.</p><a class="mail" href="mailto:privacy@polyathlete.live">privacy@polyathlete.live</a></div>
+        <div class="contact"><h3>Delete your account</h3><p>Delete in the app, or ask us to do it.</p><a class="mail" href="/delete-account">polyathlete.live/delete-account</a></div>
+        <div class="contact"><h3>Beta access</h3><p>Join the Android beta.</p><a class="mail" href="mailto:support@polyathlete.live?subject=PolyAthlete%20beta%20access">Ask for beta access →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <span class="mono">Android beta</span>
+      <h2 style="margin-top:14px">Join<br>the team</h2>
+      <div class="row">
+        <p>Train together, even alone. The Android beta is open.</p>
+        <a class="btn beta" href="#">Ask for beta access →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PolyAthlete</span>
+    <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/delete-account">Delete your account</a> · <a href="mailto:support@polyathlete.live">support@polyathlete.live</a></span>
+  </div>
+</footer>
+<script>
+  const BETA = 'mailto:support@polyathlete.live?subject=' + encodeURIComponent('PolyAthlete beta access') +
+    '&body=' + encodeURIComponent("I'd like to join the PolyAthlete Android beta. My Google Play email is: ");
+  document.querySelectorAll('a.beta').forEach(a => { a.href = BETA; });
+</script>
+</body>
+</html>
