@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PolyAthlete — Every workout is on air.</title>
+<title>PolyAthlete — Broadcast your workouts live.</title>
 <meta name="description" content="PolyAthlete puts your workouts on air. Friends tune in, Jock writes the plan, and one score each morning tells you when to rest. Ask for Android beta access.">
 <meta property="og:title" content="PolyAthlete">
-<meta property="og:description" content="Every workout is on air. Go live, get coached, know when to rest.">
+<meta property="og:description" content="Broadcast your workouts live. Get coached. Know when to rest.">
 <meta property="og:image" content="https://polyathlete.live/img/dashboard.jpg?v=s23">
 <meta name="theme-color" content="#F2F2EF">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F2F2EF;
@@ -28,18 +28,18 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); font-family: Manrope, system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   img, video { display: block; max-width: 100%; }
   a { color: inherit; }
   .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
-  .display { font-family: Anton, "Inter Tight", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: .88; }
+  .display { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: .88; }
   .eyebrow { font-weight: 800; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; }
   .muted { color: var(--muted); }
 
   /* Floating pill nav */
   .navbar { position: sticky; top: 14px; z-index: 20; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
   .pill { pointer-events: auto; display: flex; align-items: center; gap: 22px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 14px; padding: 8px 8px 8px 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.18); }
-  .brand { font-family: Anton, sans-serif; font-size: 20px; text-transform: uppercase; text-decoration: none; letter-spacing: .01em; display: flex; align-items: center; gap: 8px; }
+  .brand { font-family: Manrope, sans-serif; font-size: 20px; text-transform: uppercase; text-decoration: none; letter-spacing: .01em; display: flex; align-items: center; gap: 8px; }
   .brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: block; animation: pulse 2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .3; } }
   .pill nav { display: flex; gap: 18px; }
@@ -52,7 +52,7 @@
 
   /* Hero */
   .hero { text-align: center; padding-top: 56px; overflow: hidden; }
-  .hero h1 { font-size: clamp(64px, 13.5vw, 196px); }
+  .hero h1 { font-size: clamp(52px, 10.5vw, 156px); }
   .hero .eyebrow { margin-top: 18px; font-size: clamp(14px, 1.6vw, 18px); }
   .hero .cta { margin-top: 26px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
   .stage-phone { position: relative; width: min(340px, 78vw); margin: 56px auto 0; height: clamp(360px, 48vw, 520px); }
@@ -72,7 +72,7 @@
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
   .card { background: var(--card); border-radius: 24px; padding: 36px; text-align: left; }
   .card .tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; padding: 6px 10px; border-radius: 8px; background: var(--bg); }
-  .card h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 38px; line-height: .95; margin-top: 22px; }
+  .card h3 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 38px; line-height: .95; margin-top: 22px; }
   .card p { color: var(--muted); font-size: 17px; margin-top: 12px; }
   .card.dark { background: var(--ink); color: #fff; }
   .card.dark p, .card.dark li span { color: #A9ADB4; }
@@ -84,7 +84,7 @@
   .tab { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 15px; padding: 11px 18px; border-radius: 999px; background: #fff; color: var(--muted); }
   .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
   .sport { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; background: #fff; border-radius: 28px; padding: 48px 56px; margin-top: 24px; min-height: 560px; }
-  .sport .big { font-family: Anton, sans-serif; font-size: clamp(64px, 9vw, 132px); line-height: .88; text-transform: uppercase; }
+  .sport .big { font-family: Manrope, sans-serif; font-size: clamp(64px, 9vw, 132px); line-height: .88; text-transform: uppercase; }
   .sport .big span { background: var(--sport, var(--red)); padding: 0 .12em; border-radius: .08em; color: var(--ink); }
   .sport h3 { font-size: 26px; font-weight: 800; margin-top: 22px; letter-spacing: -.02em; }
   .sport p { color: var(--muted); font-size: 18px; margin-top: 8px; }
@@ -92,7 +92,7 @@
   .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 32px; }
   .scard { width: 280px; background: var(--ink); color: #fff; border-radius: 24px; padding: 22px; }
   .scard .row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #A9ADB4; }
-  .scard .score { font-family: Anton, sans-serif; font-size: 64px; line-height: 1; margin: 14px 0 4px; }
+  .scard .score { font-family: Manrope, sans-serif; font-size: 64px; line-height: 1; margin: 14px 0 4px; }
   .scard .label { color: #A9ADB4; font-size: 13px; }
   .pitch { margin-top: 16px; aspect-ratio: 3 / 2; border-radius: 12px; background: #0c2a1a; position: relative; overflow: hidden; }
   .pitch::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; }
@@ -110,7 +110,7 @@
   .rows { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; margin-top: 56px; }
   .row-list { display: grid; gap: 8px; }
   .frow { text-align: left; appearance: none; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 18px 22px; border-radius: 18px; }
-  .frow b { font-family: Anton, sans-serif; font-weight: 400; font-size: 34px; text-transform: uppercase; color: #B9BBB5; line-height: 1; display: block; }
+  .frow b { font-family: Manrope, sans-serif; font-weight: 400; font-size: 34px; text-transform: uppercase; color: #B9BBB5; line-height: 1; display: block; }
   .frow p { color: var(--muted); font-size: 16px; margin-top: 10px; display: none; max-width: 34em; }
   .frow:hover b { color: var(--muted); }
   .frow[aria-selected="true"] { background: #fff; }
@@ -128,11 +128,11 @@
   .metric { background: #fff; border-radius: 22px; padding: 22px; }
   .metric.wide { grid-column: span 2; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
   .metric .k { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .metric .v { font-family: Anton, sans-serif; font-size: 52px; line-height: 1; margin-top: 10px; }
-  .metric .v small { font-family: "Inter Tight", sans-serif; font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+  .metric .v { font-family: Manrope, sans-serif; font-size: 52px; line-height: 1; margin-top: 10px; }
+  .metric .v small { font-family: Manrope, sans-serif; font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
   .ring { width: 128px; height: 128px; border-radius: 50%; background: conic-gradient(var(--green) 0 82%, var(--line) 0); display: grid; place-items: center; }
   .ring > div { width: 104px; height: 104px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; }
-  .ring b { font-family: Anton, sans-serif; font-weight: 400; font-size: 44px; line-height: 1; }
+  .ring b { font-family: Manrope, sans-serif; font-weight: 400; font-size: 44px; line-height: 1; }
   .ring span { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
   .spark { margin-top: 12px; height: 34px; width: 100%; }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
@@ -173,12 +173,17 @@
     .sticker.s1 { left: -8px; } .sticker.s2 { right: -8px; } .sticker.s3 { left: -12px; }
   }
   @media (prefers-reduced-motion: reduce) { .brand i { animation: none; } }
+  /* Type matched to the PolyAthlete wordmark: light + extra-bold geometric lowercase */
+  body { font-family: Manrope, system-ui, sans-serif; }
+  .brand img { height: 22px; width: auto; display: block; }
+  .lt { font-weight: 300; }
+  .display, .frow b, .card h3, .sport .big, .scard .score, .metric .v, .ring b { font-family: Manrope, system-ui, sans-serif !important; font-weight: 800 !important; text-transform: none !important; letter-spacing: -.05em !important; line-height: .95 !important; }
 </style>
 </head>
 <body>
 <div class="navbar">
   <div class="pill">
-    <a class="brand" href="/" aria-label="PolyAthlete home"><i></i>PolyAthlete</a>
+    <a class="brand" href="/" aria-label="PolyAthlete home"><img src="/img/wordmark-black.png" alt="polyathlete" width="123" height="22"></a>
     <nav aria-label="Sections">
       <a href="#live">Live</a>
       <a href="#sports">Train</a>
@@ -193,7 +198,7 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <h1 class="display">Every workout<br>is on air</h1>
+      <h1 class="display"><span class="lt">Broadcast your</span><br>workouts live.</h1>
       <p class="eyebrow">The live training app · Android beta</p>
       <div class="cta">
         <a class="btn beta" href="#">Ask for beta access →</a>

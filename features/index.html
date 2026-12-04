@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F2F2EF; --card: #FFFFFF; --ink: #0B0B0C; --ink-2: #16171A;
@@ -21,7 +21,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); font-family: Manrope, system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   a { color: inherit; }
   .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
   .mono { font-weight: 800; font-size: 13px; letter-spacing: .03em; text-transform: uppercase; }
@@ -30,7 +30,7 @@
 
   .navbar { position: sticky; top: 14px; z-index: 20; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
   .pill { pointer-events: auto; display: flex; align-items: center; gap: 22px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 14px; padding: 8px 8px 8px 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.18); }
-  .brand { font-family: Anton, sans-serif; font-size: 20px; text-transform: uppercase; text-decoration: none; letter-spacing: .01em; display: flex; align-items: center; gap: 8px; }
+  .brand { font-family: Manrope, sans-serif; font-size: 20px; text-transform: uppercase; text-decoration: none; letter-spacing: .01em; display: flex; align-items: center; gap: 8px; }
   .brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: block; }
   .pill nav { display: flex; gap: 18px; }
   .pill nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--muted); }
@@ -38,7 +38,7 @@
   .get { display: inline-flex; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 14px; border-radius: 10px; }
 
   .intro { padding: 72px 0 32px; text-align: center; }
-  .intro h1 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(60px, 12vw, 176px); line-height: .88; margin-top: 18px; }
+  .intro h1 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(60px, 12vw, 176px); line-height: .88; margin-top: 18px; }
   .intro h1 span { color: var(--ink); }
   .intro p { color: var(--muted); font-size: 19px; max-width: 36em; margin: 24px auto 0; }
 
@@ -50,8 +50,8 @@
   .feat { padding: 104px 0; scroll-margin-top: 90px; }
   .feat + .feat { padding-top: 24px; }
   .feat-head { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; }
-  .num { font-family: Anton, sans-serif; font-size: 56px; line-height: 1; color: #C9CBC4; }
-  .feat h2 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(46px, 7vw, 104px); line-height: .9; margin-top: 12px; }
+  .num { font-family: Manrope, sans-serif; font-size: 56px; line-height: 1; color: #C9CBC4; }
+  .feat h2 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(46px, 7vw, 104px); line-height: .9; margin-top: 12px; }
   .lead { font-size: 20px; line-height: 1.5; max-width: 40em; margin-top: 24px; }
   .lead + .lead { color: var(--muted); font-size: 17px; margin-top: 12px; }
   .details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0 144px; }
@@ -62,14 +62,14 @@
   .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0 144px; }
   .step { background: var(--ink); color: #fff; border-radius: 20px; padding: 24px; }
   .step .mono { color: var(--volt); font-size: 12px; }
-  .step h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1; margin-top: 12px; }
+  .step h3 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; line-height: 1; margin-top: 12px; }
   .step p { color: #A9ADB4; font-size: 14px; margin-top: 8px; }
 
   .plans { display: grid; gap: 16px; margin: 40px 0 0 144px; }
   .plans.two { grid-template-columns: 1fr 1fr; }
   .plan { background: var(--card); border-radius: 24px; padding: 34px; }
   .plan .mono { display: inline-block; background: var(--bg); padding: 6px 10px; border-radius: 8px; }
-  .plan h3 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 40px; line-height: .95; margin-top: 18px; }
+  .plan h3 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 40px; line-height: .95; margin-top: 18px; }
   .plan .who { color: var(--muted); margin-top: 10px; font-size: 16px; }
   .plan ul { list-style: none; margin-top: 22px; display: grid; gap: 10px; font-size: 15px; }
   .plan li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
@@ -82,7 +82,7 @@
 
   .closing { background: var(--ink); color: #fff; text-align: center; padding: 140px 0; margin-top: 72px; }
   .closing .mono { color: #A9ADB4; }
-  .closing h2 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 13vw, 190px); line-height: .88; }
+  .closing h2 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 13vw, 190px); line-height: .88; }
   .closing .row { display: flex; flex-direction: column; align-items: center; gap: 28px; margin-top: 20px; }
   .closing p { font-size: 19px; color: #A9ADB4; }
   .closing .btn { background: #fff; color: var(--ink); }
@@ -104,12 +104,17 @@
     .details, .flow { grid-template-columns: 1fr; }
     .plan { padding: 28px 22px; }
   }
+  /* Type matched to the PolyAthlete wordmark: light + extra-bold geometric lowercase */
+  body { font-family: Manrope, system-ui, sans-serif; }
+  .brand img { height: 22px; width: auto; display: block; }
+  .lt { font-weight: 300; }
+  .intro h1, .num, .feat h2, .step h3, .plan h3, .closing h2 { font-family: Manrope, system-ui, sans-serif !important; font-weight: 800 !important; text-transform: none !important; letter-spacing: -.05em !important; line-height: .95 !important; }
 </style>
 </head>
 <body>
 <div class="navbar">
   <div class="pill">
-    <a class="brand" href="/" aria-label="PolyAthlete home"><i></i>PolyAthlete</a>
+    <a class="brand" href="/" aria-label="PolyAthlete home"><img src="/img/wordmark-black.png" alt="polyathlete" width="123" height="22"></a>
     <nav aria-label="Site">
       <a href="/#live">Live</a>
       <a href="/#sports">Train</a>
@@ -124,7 +129,7 @@
 <main>
   <div class="wrap intro">
     <span class="mono kicker">Android beta</span>
-    <h1>Every feature,<br><span>in detail.</span></h1>
+    <h1><span class="lt">Every feature,</span><br>in detail.</h1>
     <p>Here is everything it does, how each part works, and how the parts work together: what you record shapes your recovery, your recovery shapes your plan, and your plan shapes what you record next.</p>
   </div>
 
