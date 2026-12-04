@@ -138,6 +138,11 @@
   .body-map span { font-size: 12px; padding: 5px 9px; border-radius: 3px; background: var(--surface-2); }
   .body-map .sore { background: rgba(255,176,32,.16); color: var(--amber); }
 
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .plan.ours { background: var(--red); color: #000; }
+  .plan.ours .kicker, .plan.ours .sub, .plan.ours li span { color: rgba(0,0,0,.72); }
+  .plan.ours li b { color: #000; }
+  .plan.ours li::before { color: #000; }
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   .plan .kicker { margin-bottom: 14px; }
   .plan .price { font-size: 32px; font-weight: 700; letter-spacing: -.03em; margin-top: 14px; }
@@ -183,7 +188,7 @@
   @media (max-width: 960px) {
     nav { display: none; }
     .hero-foot, .sec-head, .rows, .recovery, .plans, .closing .row { grid-template-columns: 1fr; }
-    .golive { grid-template-columns: 1fr; }
+    .golive, .choice { grid-template-columns: 1fr; }
     .stage { grid-template-columns: 1fr; padding: 32px 24px; min-height: 0; }
     .stage-visual { width: 100%; }
     .rows .phone { margin-inline: auto; width: min(300px, 100%); }
@@ -211,7 +216,7 @@
       <a href="#sports">Train</a>
       <a href="/features/">Features</a>
       <a href="#recovery">Recovery</a>
-      <a href="#pro">Pricing</a>
+      <a href="#ai">AI</a>
     </nav>
     <a class="btn btn-red head-cta beta" href="#">Ask for beta access</a>
   </div>
@@ -219,10 +224,10 @@
 
 <main>
   <div class="wrap hero">
-    <span class="mono live-pill"><span class="dot"></span>Free · Android beta</span>
+    <span class="mono live-pill"><span class="dot"></span>Android beta</span>
     <h1 style="margin-top:28px">Every<br>workout<br>is <span class="air">on air.</span></h1>
     <div class="hero-foot">
-      <div><span class="free-stamp">Free.<br><small>No card. No catch.</small></span></div>
+      <div></div>
       <div>
         <p>Go live on PolyAthlete and on YouTube, from one app. Jock writes the plan. Every session counts toward something.</p>
         <div class="cta">
@@ -252,7 +257,7 @@
           <p>Stream straight from the app with your stats on screen. No extra gear, no second app.</p>
         </div>
       </div>
-      <p class="fine">Free for everyone. Livestreaming unlocks at 10 followers.</p>
+      <p class="fine">Livestreaming unlocks at 10 followers.</p>
     </div>
   </section>
 
@@ -339,63 +344,44 @@
     </div>
   </section>
 
-  <section id="pro" style="padding-top:0">
+  <section id="ai" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="mono kicker">Pricing</span><h2>Free.<br>Really.</h2></div>
-        <p>Three separate plans. PolyAthlete is free to use, live streaming included. Your own AI and Pro are optional.</p>
+        <div><span class="mono kicker">Jock's AI</span><h2>Your AI,<br>your choice.</h2></div>
+        <p>Jock can run on our AI provider, or on yours. Every feature works the same either way.</p>
       </div>
-      <div class="plans">
-        <div class="plan free">
-          <span class="mono kicker">Plan 1 · The app</span>
-          <h3>PolyAthlete</h3>
-          <p class="price">Free <small>forever</small></p>
+      <div class="choice">
+        <div class="plan ours">
+          <span class="mono kicker">Option 1</span>
+          <h3>Use ours</h3>
+          <p class="sub">Nothing to set up. Jock is ready the moment you sign in.</p>
           <ul>
-            <li><span><b>Go live</b> here and on YouTube</span></li>
-            <li><span><b>Every workout</b> tracked and graded</span></li>
-            <li><span><b>Recovery</b> journal, pain tracking and readiness</span></li>
-            <li><span><b>Jock</b>, with a daily allowance</span></li>
-            <li><span><b>One goal</b> and four weeks of history</span></li>
+            <li><span><b>Ready to go</b>, no account or key needed</span></li>
+            <li><span><b>Knows your training:</b> workouts, goals and recovery</span></li>
+            <li><span><b>Plans, questions and chats</b>, all in the app</span></li>
           </ul>
         </div>
         <div class="plan">
-          <span class="mono kicker">Plan 2 · Add-on</span>
-          <h3>Your own AI</h3>
-          <p class="price">Free <small>for 14 days</small></p>
-          <p class="sub">For people who already pay for an AI provider.</p>
+          <span class="mono kicker">Option 2</span>
+          <h3>Bring your own</h3>
+          <p class="sub">Already use an AI provider? Plug in your own API key and Jock runs on it.</p>
           <ul>
-            <li><span><b>Everything</b> in PolyAthlete</span></li>
-            <li><span><b>Jock on your key:</b> Claude, OpenAI or Gemini</span></li>
-            <li><span><b>No daily allowance</b> while your key is in use</span></li>
-            <li><span><b>Encrypted</b> and never shown again</span></li>
-          </ul>
-          <div class="spacer"></div>
-          <div class="trial"><b>After 14 days</b><span>Keep using your key with Pro.</span></div>
-        </div>
-        <div class="plan pro">
-          <span class="mono kicker">Plan 3 · Upgrade</span>
-          <h3>Pro</h3>
-          <p class="price">Paid <small>monthly or yearly</small></p>
-          <ul>
-            <li><span><b>Everything</b> in PolyAthlete</span></li>
-            <li><span><b>Unlimited Jock.</b> No daily cap.</span></li>
-            <li><span><b>Ten goals at once.</b> The race and the season.</span></li>
-            <li><span><b>Your whole history.</b> Every workout, every trend.</span></li>
-            <li><span><b>Match insights.</b> Heatmaps and sprints.</span></li>
-            <li><span><b>Your own AI</b>, for as long as you like.</span></li>
+            <li><span><b>Claude, OpenAI or Gemini</b>, with the model you pick</span></li>
+            <li><span><b>Uses your API credits</b>, not a Claude.ai or ChatGPT subscription</span></li>
+            <li><span><b>Encrypted</b> on our servers and never shown again</span></li>
+            <li><span><b>Switch back</b> to ours any time by removing the key</span></li>
           </ul>
         </div>
       </div>
-      <p class="fine">Your own AI uses your API credits, not a Claude.ai or ChatGPT subscription. Keys are encrypted and never shown again.</p>
     </div>
   </section>
 
   <section class="closing">
     <div class="wrap">
-      <span class="mono">Free · Android beta</span>
+      <span class="mono">Android beta</span>
       <h2 style="margin-top:16px">Join<br>the team.</h2>
       <div class="row">
-        <p>Train together, even alone. PolyAthlete is free, and the Android beta is open.</p>
+        <p>Train together, even alone. The Android beta is open.</p>
         <a class="btn beta" href="#">Ask for beta access →</a>
       </div>
     </div>
