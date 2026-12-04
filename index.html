@@ -138,7 +138,20 @@
   .body-map span { font-size: 12px; padding: 5px 9px; border-radius: 3px; background: var(--surface-2); }
   .body-map .sore { background: rgba(255,176,32,.16); color: var(--amber); }
 
-  .plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; align-items: stretch; }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .plan .kicker { margin-bottom: 14px; }
+  .plan .price { font-size: 32px; font-weight: 700; letter-spacing: -.03em; margin-top: 14px; }
+  .plan .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan.free { background: var(--red); color: #000; }
+  .plan.free .kicker, .plan.free .price small, .plan.free li span { color: rgba(0,0,0,.72); }
+  .plan.free li b { color: #000; }
+  .plan.free li::before { color: #000; }
+  .free-stamp { font-size: clamp(48px, 6vw, 88px); font-weight: 700; letter-spacing: -.05em; line-height: .9; text-transform: uppercase; color: var(--text); }
+  .free-stamp small { display: block; font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--muted); margin-top: 12px; }
+  .golive { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .gl { background: var(--ink); border-radius: 10px; padding: 36px; }
+  .gl h3 { font-size: 30px; letter-spacing: -.03em; font-weight: 600; margin-top: 16px; }
+  .gl p { color: var(--muted); font-size: 17px; margin-top: 10px; max-width: 26em; }
   .plan { background: var(--ink); border-radius: 10px; padding: 36px; display: flex; flex-direction: column; }
   .plan.pro { background: var(--surface); box-shadow: inset 0 0 0 1px rgba(255,59,47,.5); }
   .plan h3 { font-size: 40px; letter-spacing: -.04em; font-weight: 600; text-transform: uppercase; line-height: 1; }
@@ -170,7 +183,7 @@
   @media (max-width: 960px) {
     nav { display: none; }
     .hero-foot, .sec-head, .rows, .recovery, .plans, .closing .row { grid-template-columns: 1fr; }
-    .hero-foot > div:first-child { display: none; }
+    .golive { grid-template-columns: 1fr; }
     .stage { grid-template-columns: 1fr; padding: 32px 24px; min-height: 0; }
     .stage-visual { width: 100%; }
     .rows .phone { margin-inline: auto; width: min(300px, 100%); }
@@ -194,10 +207,11 @@
   <div class="wrap">
     <a class="brand" href="/" aria-label="PolyAthlete home"><span class="dot"></span><span>poly<b>athlete</b></span></a>
     <nav aria-label="Sections">
+      <a href="#live">Live</a>
       <a href="#sports">Train</a>
       <a href="#features">Features</a>
       <a href="#recovery">Recovery</a>
-      <a href="#pro">Pro</a>
+      <a href="#pro">Pricing</a>
     </nav>
     <a class="btn btn-red head-cta beta" href="#">Ask for beta access</a>
   </div>
@@ -205,12 +219,12 @@
 
 <main>
   <div class="wrap hero">
-    <span class="mono live-pill"><span class="dot"></span>Android beta</span>
+    <span class="mono live-pill"><span class="dot"></span>Free · Android beta</span>
     <h1 style="margin-top:28px">Every<br>workout<br>is <span class="air">on air.</span></h1>
     <div class="hero-foot">
-      <div></div>
+      <div><span class="free-stamp">Free.<br><small>No card. No catch.</small></span></div>
       <div>
-        <p>Go live and your people tune in. Jock writes the plan. Every session counts toward something.</p>
+        <p>Go live on PolyAthlete and on YouTube, from one app. Jock writes the plan. Every session counts toward something.</p>
         <div class="cta">
           <a class="btn btn-red beta" href="#">Ask for beta access <span class="arr">→</span></a>
           <a class="btn btn-ghost" href="#sports">See it in action</a>
@@ -219,6 +233,28 @@
     </div>
   </div>
 
+
+  <section id="live" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="mono kicker">One app, two ways live</span><h2>Go live.<br>Everywhere.</h2></div>
+        <p>One tap starts the workout. Your followers watch it here, and your camera can stream it to YouTube at the same time.</p>
+      </div>
+      <div class="golive">
+        <div class="gl">
+          <span class="mono" style="color:var(--red)">● On PolyAthlete</span>
+          <h3>Your people, tuned in.</h3>
+          <p>Map, pace and heart rate, live to your followers. Cheers land mid-session.</p>
+        </div>
+        <div class="gl">
+          <span class="mono" style="color:var(--red)">▶ On YouTube</span>
+          <h3>Your channel, your camera.</h3>
+          <p>Stream straight from the app with your stats on screen. No extra gear, no second app.</p>
+        </div>
+      </div>
+      <p class="fine">Free for everyone. Livestreaming unlocks at 10 followers.</p>
+    </div>
+  </section>
 
   <section id="sports" class="quiet">
     <div class="wrap">
@@ -253,7 +289,7 @@
       </div>
       <div class="rows">
         <div class="row-list" role="tablist" aria-label="Features">
-          <button class="frow" role="tab" aria-selected="true" data-clip="observatory"><span class="n">01</span><b>Go live</b><p>Start a workout and your people tune in, cheering in real time. Stream your camera to YouTube once you reach 10 followers.</p></button>
+          <button class="frow" role="tab" aria-selected="true" data-clip="observatory"><span class="n">01</span><b>Go live</b><p>Start a workout and your people tune in, cheering in real time. The same tap can stream your camera to YouTube.</p></button>
           <button class="frow" role="tab" aria-selected="false" data-clip="jock"><span class="n">02</span><b>Ask Jock</b><p>Tell your coach the goal. Get a plan with dates on it.</p></button>
           <button class="frow" role="tab" aria-selected="false" data-clip="workout"><span class="n">03</span><b>Set a goal</b><p>A goal becomes a two-week programme that adjusts as you do.</p></button>
           <button class="frow" role="tab" aria-selected="false" data-clip="report"><span class="n">04</span><b>See how you did</b><p>Every planned session, graded. What worked, what drifted, what’s next.</p></button>
@@ -306,45 +342,53 @@
   <section id="pro" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="mono kicker">PolyAthlete Pro</span><h2>Free to train.<br>Pro to go further.</h2></div>
-        <p>Everything here is free. Pro takes the limits off.</p>
+        <div><span class="mono kicker">Pricing</span><h2>Free.<br>Really.</h2></div>
+        <p>PolyAthlete is free to use, live streaming included. Two upgrades exist for when you want more. Neither is required.</p>
       </div>
       <div class="plans">
-        <div class="plan">
-          <h3>Free</h3>
-          <p class="sub">For every athlete</p>
+        <div class="plan free">
+          <span class="mono kicker">The app</span>
+          <h3>PolyAthlete</h3>
+          <p class="price">Free <small>forever</small></p>
           <ul>
-            <li><span><b>Go live</b>, cheer and chat</span></li>
+            <li><span><b>Go live</b> here and on YouTube</span></li>
+            <li><span><b>Every workout</b> tracked and graded</span></li>
             <li><span><b>Recovery</b> journal and readiness</span></li>
             <li><span><b>Jock</b>, with a daily allowance</span></li>
-            <li><span><b>One goal</b> at a time</span></li>
-            <li><span><b>Four weeks</b> of history</span></li>
+            <li><span><b>One goal</b> and four weeks of history</span></li>
           </ul>
         </div>
+        <div class="plan">
+          <span class="mono kicker">Add-on</span>
+          <h3>Your own AI</h3>
+          <p class="price">Free <small>for 14 days</small></p>
+          <p class="sub">Already pay for AI? Plug in your own Claude, OpenAI or Gemini API key and Jock runs on it, without the daily allowance.</p>
+          <div class="spacer"></div>
+          <div class="trial"><b>After 14 days</b><span>Keep using your key with Pro.</span></div>
+        </div>
         <div class="plan pro">
-          <h3>Pro<span class="badge mono">Monthly or yearly</span></h3>
-          <p class="sub">Everything in Free, plus</p>
+          <span class="mono kicker">Upgrade</span>
+          <h3>Pro</h3>
+          <p class="price">Paid <small>monthly or yearly</small></p>
           <ul>
-            <li><span><b>Unlimited Jock.</b> Ask anything, any time.</span></li>
+            <li><span><b>Unlimited Jock.</b> No daily cap.</span></li>
             <li><span><b>Ten goals at once.</b> The race and the season.</span></li>
             <li><span><b>Your whole history.</b> Every workout, every trend.</span></li>
             <li><span><b>Match insights.</b> Heatmaps and sprints.</span></li>
-            <li><span><b>Your own AI.</b> Claude, OpenAI or Gemini.</span></li>
+            <li><span><b>Your own AI</b>, for as long as you like.</span></li>
           </ul>
-          <div class="spacer"></div>
-          <div class="trial"><b>Bring your own AI, free for 14 days</b><span>Then it's part of Pro.</span></div>
         </div>
       </div>
-      <p class="fine">Uses your API credits, not a Claude.ai or ChatGPT subscription. Keys are encrypted and never shown again.</p>
+      <p class="fine">Your own AI uses your API credits, not a Claude.ai or ChatGPT subscription. Keys are encrypted and never shown again.</p>
     </div>
   </section>
 
   <section class="closing">
     <div class="wrap">
-      <span class="mono">Android beta</span>
-      <h2 style="margin-top:16px">Train together,<br>even alone.</h2>
+      <span class="mono">Free · Android beta</span>
+      <h2 style="margin-top:16px">Join<br>the team.</h2>
       <div class="row">
-        <p>The Android beta is open.</p>
+        <p>Train together, even alone. PolyAthlete is free, and the Android beta is open.</p>
         <a class="btn beta" href="#">Ask for beta access →</a>
       </div>
     </div>
