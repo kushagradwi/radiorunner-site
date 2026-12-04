@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PolyAthlete — Broadcast your workouts live.</title>
-<meta name="description" content="PolyAthlete puts your workouts on air. Friends tune in, Jock writes the plan, and one score each morning tells you when to rest. Ask for Android beta access.">
+<meta name="description" content="Broadcast your workouts live, plan training that adapts to your recovery, find athletes in any city, train with Jock your AI coach, and see exactly how you're improving. Free to use. Ask for Android beta access.">
 <meta property="og:title" content="PolyAthlete">
-<meta property="og:description" content="Broadcast your workouts live. Get coached. Know when to rest.">
+<meta property="og:description" content="Broadcast your workouts live. Plan, train, recover and improve, with your people watching.">
 <meta property="og:image" content="https://polyathlete.live/img/dashboard.jpg?v=s23">
 <meta name="theme-color" content="#F2F2EF">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -16,47 +16,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F2F2EF;
-    --card: #FFFFFF;
-    --ink: #0B0B0C;
-    --ink-2: #16171A;
-    --muted: #6B6E74;
-    --line: #E3E3DE;
-    --red: #FF3B2F;
-    --volt: #D7FF3A;
-    --green: #1FA463;
+    --bg: #F2F2EF; --card: #FFFFFF; --ink: #0B0B0C; --ink-2: #16171A;
+    --muted: #6B6E74; --soft: #A9ADB4; --line: #E3E3DE;
+    --red: #FF3B2F; --volt: #D7FF3A; --green: #1FA463;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font-family: Manrope, system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); font-family: Manrope, system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   img, video { display: block; max-width: 100%; }
   a { color: inherit; }
   .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
-  .display { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: .88; }
-  .eyebrow { font-weight: 800; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; }
+  .eyebrow { font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
   .muted { color: var(--muted); }
+  .head { font-weight: 800; letter-spacing: -.05em; line-height: .95; }
+  .lt { font-weight: 300; }
 
-  /* Floating pill nav */
   .navbar { position: sticky; top: 14px; z-index: 20; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
-  .pill { pointer-events: auto; display: flex; align-items: center; gap: 22px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 14px; padding: 8px 8px 8px 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.18); }
-  .brand { font-family: Manrope, sans-serif; font-size: 20px; text-transform: uppercase; text-decoration: none; letter-spacing: .01em; display: flex; align-items: center; gap: 8px; }
-  .brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--red); display: block; animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: .3; } }
-  .pill nav { display: flex; gap: 18px; }
+  .pill { pointer-events: auto; display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 14px; padding: 8px 8px 8px 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.18); }
+  .brand img { height: 22px; width: auto; display: block; }
+  .pill nav { display: flex; gap: 16px; }
   .pill nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--muted); }
   .pill nav a:hover { color: var(--ink); }
-  .get { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 14px; border-radius: 10px; }
-
+  .get { display: inline-flex; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 14px; border-radius: 10px; white-space: nowrap; }
   .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 24px; border-radius: 12px; }
   .btn.light { background: #fff; color: var(--ink); }
 
-  /* Hero */
   .hero { text-align: center; padding-top: 56px; overflow: hidden; }
   .hero h1 { font-size: clamp(52px, 10.5vw, 156px); }
-  .hero .eyebrow { margin-top: 18px; font-size: clamp(14px, 1.6vw, 18px); }
+  .hero .eyebrow { margin-top: 18px; }
+  .hero .sub { font-size: 19px; color: var(--muted); max-width: 34em; margin: 18px auto 0; }
   .hero .cta { margin-top: 26px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .areas { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .areas a { text-decoration: none; font-weight: 700; font-size: 14px; background: #fff; padding: 9px 14px; border-radius: 999px; }
+  .areas a span { color: var(--soft); margin-right: 6px; }
   .stage-phone { position: relative; width: min(340px, 78vw); margin: 56px auto 0; height: clamp(360px, 48vw, 520px); }
-  .device { position: absolute; inset: 0 0 auto 0; aspect-ratio: 720 / 1480; border-radius: 48px; background: #0B0B0C; padding: 10px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.45); }
+  .device { position: absolute; inset: 0 0 auto 0; aspect-ratio: 720 / 1480; border-radius: 48px; background: var(--ink); padding: 10px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.45); }
   .device video { width: 100%; height: 100%; object-fit: cover; border-radius: 38px; }
   .sticker { position: absolute; z-index: 2; font-weight: 800; font-size: 14px; padding: 8px 12px; border-radius: 10px; box-shadow: 0 10px 24px -12px rgba(0,0,0,.35); white-space: nowrap; }
   .sticker.s1 { background: var(--red); color: #fff; left: -64px; top: 64px; transform: rotate(-7deg); }
@@ -64,120 +58,91 @@
   .sticker.s3 { background: #fff; color: var(--ink); left: -88px; top: 250px; transform: rotate(4deg); }
   .sticker b { font-size: 22px; display: block; line-height: 1; }
 
-  /* Sections */
-  section { padding: 120px 0; }
-  .center { text-align: center; }
-  h2.display { font-size: clamp(52px, 9vw, 128px); }
-  .lede { font-size: 19px; color: var(--muted); max-width: 36em; margin: 20px auto 0; }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
-  .card { background: var(--card); border-radius: 24px; padding: 36px; text-align: left; }
-  .card .tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; padding: 6px 10px; border-radius: 8px; background: var(--bg); }
-  .card h3 { font-family: Manrope, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 38px; line-height: .95; margin-top: 22px; }
-  .card p { color: var(--muted); font-size: 17px; margin-top: 12px; }
-  .card.dark { background: var(--ink); color: #fff; }
-  .card.dark p, .card.dark li span { color: #A9ADB4; }
-  .card.dark .tag { background: var(--ink-2); color: #fff; }
-  .fine { color: var(--muted); font-size: 14px; margin-top: 18px; text-align: center; }
-
-  /* Sport tabs */
-  .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 36px; }
-  .tab { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 15px; padding: 11px 18px; border-radius: 999px; background: #fff; color: var(--muted); }
-  .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
-  .sport { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; background: #fff; border-radius: 28px; padding: 48px 56px; margin-top: 24px; min-height: 560px; }
-  .sport .big { font-family: Manrope, sans-serif; font-size: clamp(64px, 9vw, 132px); line-height: .88; text-transform: uppercase; }
-  .sport .big span { background: var(--sport, var(--red)); padding: 0 .12em; border-radius: .08em; color: var(--ink); }
-  .sport h3 { font-size: 26px; font-weight: 800; margin-top: 22px; letter-spacing: -.02em; }
-  .sport p { color: var(--muted); font-size: 18px; margin-top: 8px; }
-  .phone { width: 280px; aspect-ratio: 720 / 1480; border-radius: 40px; overflow: hidden; background: #0B0B0C; padding: 8px; }
+  .area { padding: 120px 0; scroll-margin-top: 80px; }
+  .area + .area { padding-top: 40px; }
+  .area-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; align-items: start; }
+  .area.flip .visual { order: -1; }
+  .num { font-weight: 800; font-size: 64px; letter-spacing: -.05em; line-height: 1; color: #C9CBC4; }
+  .area h2 { font-size: clamp(44px, 6.4vw, 92px); margin-top: 10px; }
+  .area .lead { font-size: 21px; line-height: 1.5; margin-top: 24px; font-weight: 500; }
+  .area .body { color: var(--muted); font-size: 17px; margin-top: 14px; }
+  .why { margin-top: 24px; background: var(--ink); color: #fff; border-radius: 18px; padding: 22px 24px; }
+  .why .eyebrow { color: var(--volt); font-size: 12px; }
+  .why p { color: #D9DCE1; margin-top: 8px; font-size: 16px; }
+  .points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+  .pt { background: var(--card); border-radius: 16px; padding: 18px; }
+  .pt b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+  .pt span { color: var(--muted); font-size: 14px; display: block; margin-top: 4px; }
+  .visual { position: sticky; top: 100px; display: grid; gap: 12px; justify-items: center; }
+  .phone { width: 300px; max-width: 100%; aspect-ratio: 720 / 1480; border-radius: 40px; overflow: hidden; background: var(--ink); padding: 8px; }
   .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 32px; }
-  .scard { width: 280px; background: var(--ink); color: #fff; border-radius: 24px; padding: 22px; }
-  .scard .row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #A9ADB4; }
-  .scard .score { font-family: Manrope, sans-serif; font-size: 64px; line-height: 1; margin: 14px 0 4px; }
-  .scard .label { color: #A9ADB4; font-size: 13px; }
-  .pitch { margin-top: 16px; aspect-ratio: 3 / 2; border-radius: 12px; background: #0c2a1a; position: relative; overflow: hidden; }
-  .pitch::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; }
-  .pitch::after { content: ""; position: absolute; left: 50%; top: 8px; bottom: 8px; border-left: 1px solid rgba(255,255,255,.18); }
-  .heat { position: absolute; border-radius: 50%; filter: blur(14px); }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-  .grid3 div { background: var(--ink-2); border-radius: 10px; padding: 10px; }
-  .grid3 b { display: block; font-size: 18px; }
-  .grid3 span { color: #A9ADB4; font-size: 11px; }
-  .sets { margin-top: 14px; display: grid; gap: 6px; }
-  .sets div { display: grid; grid-template-columns: 50px 1fr auto; gap: 8px; font-size: 14px; background: var(--ink-2); border-radius: 8px; padding: 8px 10px; }
-  .sets .win { color: var(--volt); font-weight: 700; }
-
-  /* Feature rows */
-  .rows { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; margin-top: 56px; }
-  .row-list { display: grid; gap: 8px; }
-  .frow { text-align: left; appearance: none; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 18px 22px; border-radius: 18px; }
-  .frow b { font-family: Manrope, sans-serif; font-weight: 400; font-size: 34px; text-transform: uppercase; color: #B9BBB5; line-height: 1; display: block; }
-  .frow p { color: var(--muted); font-size: 16px; margin-top: 10px; display: none; max-width: 34em; }
-  .frow:hover b { color: var(--muted); }
-  .frow[aria-selected="true"] { background: #fff; }
-  .frow[aria-selected="true"] b { color: var(--ink); }
-  .frow[aria-selected="true"] p { display: block; }
-  .more { display: inline-block; margin-top: 18px; font-weight: 700; }
-
-  /* Recovery */
-  .recovery { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .recovery .lede { margin: 20px 0 0; }
-  .points { list-style: none; display: grid; gap: 16px; margin-top: 32px; }
-  .points b { display: block; font-size: 18px; font-weight: 800; }
-  .points span { color: var(--muted); }
-  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .metric { background: #fff; border-radius: 22px; padding: 22px; }
-  .metric.wide { grid-column: span 2; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
-  .metric .k { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .metric .v { font-family: Manrope, sans-serif; font-size: 52px; line-height: 1; margin-top: 10px; }
-  .metric .v small { font-family: Manrope, sans-serif; font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
-  .ring { width: 128px; height: 128px; border-radius: 50%; background: conic-gradient(var(--green) 0 82%, var(--line) 0); display: grid; place-items: center; }
-  .ring > div { width: 104px; height: 104px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; }
-  .ring b { font-family: Manrope, sans-serif; font-weight: 400; font-size: 44px; line-height: 1; }
-  .ring span { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-  .spark { margin-top: 12px; height: 34px; width: 100%; }
+  .vcard { width: 100%; max-width: 380px; background: var(--card); border-radius: 22px; padding: 22px; }
+  .vcard.dark { background: var(--ink); color: #fff; }
+  .vcard .k { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .vcard.dark .k { color: var(--soft); }
+  .vcard .big { font-weight: 800; font-size: 48px; letter-spacing: -.05em; line-height: 1; margin-top: 10px; }
+  .vcard .big small { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 380px; }
+  .row2 .vcard { max-width: none; }
+  .ring { width: 108px; height: 108px; border-radius: 50%; background: conic-gradient(var(--green) 0 82%, var(--line) 0); display: grid; place-items: center; flex: none; }
+  .ring > div { width: 86px; height: 86px; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; }
+  .ring b { font-weight: 800; font-size: 34px; letter-spacing: -.04em; line-height: 1; }
+  .ring span { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
   .chips span { font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: var(--bg); }
-  .chips .sore { background: #FFE9C7; color: #8A5200; }
+  .chips .hot { background: #FFE9C7; color: #8A5200; }
+  .msg { background: var(--ink-2); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 8px; color: #E6E8EB; }
+  .msg b { color: var(--volt); font-weight: 800; }
+  .msg.me { background: #2A2D33; margin-left: 32px; }
+  .bar { height: 8px; border-radius: 6px; background: var(--line); margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--ink); border-radius: 6px; }
+  .tick { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .tick:first-of-type { border-top: 0; }
+  .ok { color: var(--green); font-weight: 800; }
+  .warn { color: #B26B00; font-weight: 800; }
 
-  /* AI */
-  .card ul { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
-  .card li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
-  .card li::before { content: "✓"; font-weight: 800; color: var(--red); }
-  .card li span { color: var(--muted); }
-  .card li b { color: inherit; }
-  .card.dark li b { color: #fff; }
+  .pricing { padding: 120px 0; text-align: center; }
+  .pricing h2 { font-size: clamp(48px, 8vw, 112px); }
+  .pricing .lede { font-size: 19px; color: var(--muted); max-width: 36em; margin: 20px auto 0; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; text-align: left; }
+  .plan { background: var(--card); border-radius: 24px; padding: 34px; display: flex; flex-direction: column; }
+  .plan.dark { background: var(--ink); color: #fff; }
+  .plan .tag { align-self: flex-start; font-weight: 800; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 10px; border-radius: 8px; background: var(--bg); }
+  .plan.dark .tag { background: var(--volt); color: var(--ink); }
+  .plan h3 { font-weight: 800; font-size: 40px; letter-spacing: -.05em; line-height: .95; margin-top: 18px; }
+  .plan .price { font-weight: 800; font-size: 22px; margin-top: 10px; letter-spacing: -.02em; }
+  .plan .price small { font-weight: 600; font-size: 15px; color: var(--muted); }
+  .plan.dark .price small, .plan.dark li span { color: #C9CDD4; }
+  .plan ul { list-style: none; margin-top: 22px; display: grid; gap: 11px; }
+  .plan li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
+  .plan li::before { content: "✓"; font-weight: 800; color: var(--red); }
+  .plan.dark li::before { color: var(--volt); }
+  .plan li span { color: var(--muted); }
+  .plan li b { color: inherit; }
+  .fine { color: var(--muted); font-size: 14px; margin-top: 18px; }
 
-  /* Closing */
   .closing { background: var(--ink); color: #fff; text-align: center; padding: 140px 0; }
-  .closing h2 { font-size: clamp(64px, 13vw, 190px); }
-  .closing p { color: #A9ADB4; font-size: 19px; margin-top: 20px; }
+  .closing h2 { font-size: clamp(60px, 12vw, 176px); }
+  .closing p { color: var(--soft); font-size: 19px; margin-top: 20px; }
   .closing .btn { margin-top: 32px; }
   footer { background: var(--ink); color: #8A8E95; font-size: 14px; padding: 0 0 48px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid #222; padding-top: 28px; }
   footer a { color: #8A8E95; }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1000px) {
     .pill nav { display: none; }
-    .cards, .rows, .recovery { grid-template-columns: 1fr; }
-    .sport { grid-template-columns: 1fr; padding: 32px 24px; min-height: 0; justify-items: start; }
-    .rows .phone { margin-inline: auto; }
-    section { padding: 88px 0; }
+    .area-grid, .plans { grid-template-columns: 1fr; gap: 40px; }
+    .area.flip .visual { order: 0; }
+    .visual { position: static; }
+    .area { padding: 88px 0; }
     .sticker.s1 { left: -24px; } .sticker.s2 { right: -24px; } .sticker.s3 { left: -30px; }
   }
   @media (max-width: 560px) {
-    .metrics { grid-template-columns: 1fr; }
-    .metric.wide { grid-column: auto; grid-template-columns: 1fr; }
-    .scard, .phone { width: 100%; max-width: 300px; }
-    .card { padding: 28px 22px; }
+    .points { grid-template-columns: 1fr; }
+    .plan { padding: 28px 22px; }
     .sticker { font-size: 12px; } .sticker b { font-size: 18px; }
     .sticker.s1 { left: -8px; } .sticker.s2 { right: -8px; } .sticker.s3 { left: -12px; }
   }
-  @media (prefers-reduced-motion: reduce) { .brand i { animation: none; } }
-  /* Type matched to the PolyAthlete wordmark: light + extra-bold geometric lowercase */
-  body { font-family: Manrope, system-ui, sans-serif; }
-  .brand img { height: 22px; width: auto; display: block; }
-  .lt { font-weight: 300; }
-  .display, .frow b, .card h3, .sport .big, .scard .score, .metric .v, .ring b { font-family: Manrope, system-ui, sans-serif !important; font-weight: 800 !important; text-transform: none !important; letter-spacing: -.05em !important; line-height: .95 !important; }
 </style>
 </head>
 <body>
@@ -186,10 +151,12 @@
     <a class="brand" href="/" aria-label="PolyAthlete home"><img src="/img/wordmark-black.png" alt="polyathlete" width="123" height="22"></a>
     <nav aria-label="Sections">
       <a href="#live">Live</a>
-      <a href="#sports">Train</a>
-      <a href="/features/">Features</a>
-      <a href="#recovery">Recovery</a>
-      <a href="#ai">AI</a>
+      <a href="#plan">Plan</a>
+      <a href="#community">Community</a>
+      <a href="#jock">Jock</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#improve">Improve</a>
+      <a href="#pricing">Pricing</a>
     </nav>
     <a class="get beta" href="#">Get the beta</a>
   </div>
@@ -198,12 +165,21 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <h1 class="display"><span class="lt">Broadcast your</span><br>workouts live.</h1>
+      <h1 class="head"><span class="lt">Broadcast your</span><br>workouts live.</h1>
       <p class="eyebrow">Android beta</p>
+      <p class="sub">Train in front of the people who push you, plan around how your body actually feels, and get better every week, with an AI coach that knows your training.</p>
       <div class="cta">
         <a class="btn beta" href="#">Ask for beta access →</a>
         <a class="btn light" href="/features/">See every feature</a>
       </div>
+      <nav class="areas" aria-label="What PolyAthlete does">
+        <a href="#live"><span>01</span>Live workouts</a>
+        <a href="#plan"><span>02</span>Plan your training</a>
+        <a href="#community"><span>03</span>Community</a>
+        <a href="#jock"><span>04</span>Jock, your AI coach</a>
+        <a href="#analysis"><span>05</span>Analysis</a>
+        <a href="#improve"><span>06</span>Getting better</a>
+      </nav>
     </div>
     <div class="stage-phone">
       <span class="sticker s1">● LIVE</span>
@@ -213,146 +189,222 @@
     </div>
   </div>
 
-  <section id="live">
-    <div class="wrap center">
-      <p class="eyebrow">One app, two ways live</p>
-      <h2 class="display" style="margin-top:14px">Go live.<br>Everywhere.</h2>
-      <p class="lede">One tap starts the workout. Your followers watch it here, and your camera can stream it to YouTube at the same time.</p>
-      <div class="cards">
-        <div class="card">
-          <span class="tag" style="color:var(--red)">● On PolyAthlete</span>
-          <h3>Your people,<br>tuned in.</h3>
-          <p>Map, pace and heart rate, live to your followers. Cheers land mid-session.</p>
-        </div>
-        <div class="card dark">
-          <span class="tag">▶ On YouTube</span>
-          <h3>Your channel,<br>your camera.</h3>
-          <p>Stream straight from the app with your stats on screen. No extra gear, no second app.</p>
-        </div>
-      </div>
-      <p class="fine">Livestreaming unlocks at 10 followers.</p>
-    </div>
-  </section>
-
-  <section id="sports" style="padding-top:0">
-    <div class="wrap center">
-      <p class="eyebrow">However you train</p>
-      <div class="tabs" role="tablist" aria-label="Sports">
-        <button class="tab" role="tab" data-sport="run" aria-selected="true">Run</button>
-        <button class="tab" role="tab" data-sport="ride" aria-selected="false">Ride</button>
-        <button class="tab" role="tab" data-sport="swim" aria-selected="false">Swim</button>
-        <button class="tab" role="tab" data-sport="lift" aria-selected="false">Strength</button>
-        <button class="tab" role="tab" data-sport="football" aria-selected="false">Football</button>
-        <button class="tab" role="tab" data-sport="racket" aria-selected="false">Racket</button>
-      </div>
-      <div class="sport" role="tabpanel" aria-live="polite" style="text-align:left">
-        <div>
-          <div class="big"><span id="s-big">Run.</span></div>
-          <h3 id="s-title"></h3>
-          <p id="s-text"></p>
-        </div>
-        <div id="s-visual"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="features" style="padding-top:0">
-    <div class="wrap">
-      <div class="center">
-        <p class="eyebrow">Inside the app</p>
-        <h2 class="display" style="margin-top:14px">Train live,<br>together.</h2>
-        <p class="lede">Friends watch. Jock plans. Every session counts.</p>
-      </div>
-      <div class="rows">
-        <div>
-          <div class="row-list" role="tablist" aria-label="Features">
-            <button class="frow" role="tab" aria-selected="true" data-clip="observatory"><b>Go live</b><p>Start a workout and your people tune in, cheering in real time. The same tap can stream your camera to YouTube.</p></button>
-            <button class="frow" role="tab" aria-selected="false" data-clip="jock"><b>Ask Jock</b><p>Tell your coach the goal. Get a plan with dates on it.</p></button>
-            <button class="frow" role="tab" aria-selected="false" data-clip="workout"><b>Set a goal</b><p>A goal becomes a two-week programme that adjusts as you do.</p></button>
-            <button class="frow" role="tab" aria-selected="false" data-clip="report"><b>See how you did</b><p>Every planned session, graded. What worked, what drifted, what’s next.</p></button>
-            <button class="frow" role="tab" aria-selected="false" data-clip="groupruns"><b>Find your crew</b><p>Who’s live, who’s nearby, and races you can watch.</p></button>
-            <button class="frow" role="tab" aria-selected="false" data-clip="share"><b>Share it</b><p>Posters worth posting.</p></button>
-          </div>
-          <a class="more" href="/features/">Every feature, in detail →</a>
-        </div>
-        <div class="phone"><video id="row-video" data-src="video/observatory.mp4?v=s23" poster="video/observatory.jpg?v=s23" muted loop playsinline preload="none" aria-label="App screen for the selected feature"></video></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="recovery" style="padding-top:0">
-    <div class="wrap recovery">
+  <section class="area" id="live">
+    <div class="wrap area-grid">
       <div>
-        <p class="eyebrow">Recovery</p>
-        <h2 class="display" style="margin-top:14px">Rest is<br>training too.</h2>
-        <p class="lede">PolyAthlete brings together your recovery data from every source: your watch, Health Connect, your workouts and your morning check-in. It keeps a recovery journal, tracks pain over time, and accommodates your recovery when it plans your workouts.</p>
-        <ul class="points">
-          <li><b>Every data source</b><span>Sleep, HRV and resting heart rate from Health Connect, plus every workout you record.</span></li>
-          <li><b>Recovery journal and pain tracking</b><span>A 20-second morning check-in, a body map for anything that hurts, and a pain check after each workout.</span></li>
-          <li><b>Performance and load</b><span>Every session adds to your training load, measured against what you're used to.</span></li>
-          <li><b>Plans that adapt</b><span>Sessions are trimmed, moved or held when your readiness, pain or load says so. Private by default.</span></li>
-        </ul>
+        <div class="num">01</div>
+        <p class="eyebrow" style="margin-top:14px">Live workouts</p>
+        <h2 class="head"><span class="lt">Broadcast it.</span><br>Let them in.</h2>
+        <p class="lead">Every workout can go out live, in real time. One tap starts recording, and the people who follow you see it unfold: where you are, how fast you're moving, how hard your heart is working, and every split as you hit it.</p>
+        <p class="body">They don't just watch. Followers send cheers and messages that reach you mid-session, tune in from the Live tab, and follow along from a widget on their lock screen. Rides, swims, lifting sessions and matches go live too: set by set in the gym, point by point on court.</p>
+        <p class="body">And it's one stream. The same session that's live on PolyAthlete can carry your camera video with your stats drawn on screen, shown on the platform or sent to your own YouTube channel at the same time. No second app, no extra gear.</p>
+        <div class="points">
+          <div class="pt"><b>Real-time broadcast</b><span>Live map, pace or speed, heart rate and zones, distance and splits.</span></div>
+          <div class="pt"><b>Interaction</b><span>Cheers and chat from followers while you train, not after.</span></div>
+          <div class="pt"><b>Video with stats</b><span>Your camera with heart rate, route and stats on screen.</span></div>
+          <div class="pt"><b>Platform or YouTube</b><span>Share the same stream on PolyAthlete and your YouTube channel.</span></div>
+          <div class="pt"><b>You choose who sees it</b><span>Set who can watch each session before you start.</span></div>
+          <div class="pt"><b>Unlocks at 10 followers</b><span>Until then, sessions are shared when you finish.</span></div>
+        </div>
       </div>
-      <div class="metrics" aria-label="Example recovery metrics">
-        <div class="metric wide">
+      <div class="visual">
+        <div class="phone"><video data-src="video/observatory.mp4?v=s23" poster="video/observatory.jpg?v=s23" muted loop playsinline preload="none" aria-label="Live tab listing athletes broadcasting now"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="area flip" id="plan">
+    <div class="wrap area-grid">
+      <div>
+        <div class="num">02</div>
+        <p class="eyebrow" style="margin-top:14px">Plan your training</p>
+        <h2 class="head"><span class="lt">A plan that</span><br>knows your body.</h2>
+        <p class="lead">Training for a race, a distance or a personal target? Set the goal and the date, and PolyAthlete lays out the sessions to get you there: a rolling two-week programme of runs, rides, strength and recovery work, each one a structured workout you can start straight away.</p>
+        <p class="body">Let AI draft it, then make it yours. Ask Jock for a plan in a sentence, design sessions step by step in the workout builder, move days around, swap a session, or change a target by hand. The plan refreshes as you train, so a missed day or a big week reshapes what comes next.</p>
+        <div class="why">
+          <p class="eyebrow">Why we do this best</p>
+          <p>Most apps plan your training and track your recovery in separate places. PolyAthlete brings them together. Your sleep, heart-rate variability, resting heart rate, morning check-in, pain log and training load all feed the same plan, so when your body needs an easier day, your plan changes before you overdo it. It adapts to you, not to an average athlete.</p>
+        </div>
+        <div class="points">
+          <div class="pt"><b>Goal programmes</b><span>Race times, distances and targets, planned backwards from your date.</span></div>
+          <div class="pt"><b>AI, then manual</b><span>Draft with Jock, then edit any session, target or day yourself.</span></div>
+          <div class="pt"><b>Recovery built in</b><span>Readiness, pain and load decide whether a session stays, shrinks or moves.</span></div>
+          <div class="pt"><b>Recovery journal</b><span>A 20-second check-in, a body map for pain, and a pain check after each workout.</span></div>
+          <div class="pt"><b>Routes and conditions</b><span>Build the route, see the climb, and compare routes against the forecast.</span></div>
+          <div class="pt"><b>Every kind of training</b><span>Runs, rides, swims, lifting and matches all count toward the same plan.</span></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="vcard" style="display:flex;gap:18px;align-items:center">
           <div class="ring"><div><div><b>82</b><br><span>Readiness</span></div></div></div>
-          <div><span class="k">Today</span><div style="font-size:22px;font-weight:800;margin-top:6px">Ready to train</div><div class="muted" style="font-size:14px;margin-top:4px">Tempo run stays as planned. Sleep 7h 40m, soreness low.</div></div>
+          <div><span class="k">Today</span><div style="font-size:20px;font-weight:800;margin-top:4px">Tempo run stays</div><div class="muted" style="font-size:14px">Sleep 7h 40m · HRV above baseline · soreness low</div></div>
         </div>
-        <div class="metric">
-          <span class="k">HRV</span>
-          <div class="v">68<small>ms</small></div>
-          <div style="color:var(--green);font-weight:700;font-size:14px;margin-top:4px">Above baseline</div>
-          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#1FA463" stroke-width="2.5" points="0,26 15,24 30,28 45,20 60,22 75,16 90,18 105,10 120,8"/></svg>
+        <div class="vcard">
+          <span class="k">This week · 10K in 50:00</span>
+          <div class="tick"><span>Mon · Easy run 6 km</span><span class="ok">Done</span></div>
+          <div class="tick"><span>Tue · Upper-body strength</span><span class="ok">Done</span></div>
+          <div class="tick"><span>Wed · Intervals 6 × 800 m</span><span class="warn">Moved to Thu</span></div>
+          <div class="tick"><span>Thu · Mobility 20 min</span><span class="muted">Added</span></div>
+          <div class="tick"><span>Sat · Long run 12 km</span><span class="muted">Planned</span></div>
         </div>
-        <div class="metric">
-          <span class="k">Resting HR</span>
-          <div class="v">48<small>bpm</small></div>
-          <div class="muted" style="font-weight:700;font-size:14px;margin-top:4px">Steady this week</div>
-          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#9A9D96" stroke-width="2.5" points="0,18 15,20 30,17 45,19 60,18 75,20 90,18 105,19 120,18"/></svg>
-        </div>
-        <div class="metric wide" style="display:block">
-          <span class="k">After yesterday's match</span>
-          <div class="chips"><span class="sore">Left calf · mild</span><span>Knees</span><span>Hamstrings</span><span>Lower back</span><span>Shoulders</span></div>
+        <div class="vcard">
+          <span class="k">Pain log</span>
+          <div class="chips"><span class="hot">Left calf · mild · easing</span><span>Knees</span><span>Lower back</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="ai" style="padding-top:0">
-    <div class="wrap center">
-      <p class="eyebrow">Jock's AI</p>
-      <h2 class="display" style="margin-top:14px">Your AI,<br>your choice.</h2>
-      <p class="lede">Jock can run on our AI provider, or on yours. Every feature works the same either way.</p>
-      <div class="cards">
-        <div class="card dark">
-          <span class="tag">Option 1</span>
-          <h3>Use ours</h3>
-          <p>Nothing to set up. Jock is ready the moment you sign in.</p>
+  <section class="area" id="community">
+    <div class="wrap area-grid">
+      <div>
+        <div class="num">03</div>
+        <p class="eyebrow" style="margin-top:14px">Community</p>
+        <h2 class="head"><span class="lt">Find your people,</span><br>in any city.</h2>
+        <p class="lead">Wherever you are, PolyAthlete shows you who's training there: who's live right now, which sessions are starting nearby, and who's been out this week. Moving, travelling or just new to the scene, you can find people to train with on day one.</p>
+        <p class="body">Every city has its own channel: one open conversation for the athletes in that city. Ask where people run on Sundays, find a riding partner, organise a session, or bring in Jock with an @mention to answer a question or set something up for the group. Away from the city channel there are direct messages, comments on workouts, and a feed of the athletes you follow.</p>
+        <div class="points">
+          <div class="pt"><b>City channel</b><span>One open chat per city for local athletes. Mention @Jock to bring in the coach.</span></div>
+          <div class="pt"><b>Discover</b><span>A spotlight athlete, who's live, sessions starting soon, and who's active.</span></div>
+          <div class="pt"><b>Group sessions</b><span>Start time, meeting point, distance, who's going, and the full plan.</span></div>
+          <div class="pt"><b>Watch races</b><span>Follow an event on its course map and see who has passed each point.</span></div>
+          <div class="pt"><b>Follow and message</b><span>A feed of your people, direct messages and comments.</span></div>
+          <div class="pt"><b>Share studio</b><span>Turn any workout into a poster for stories and feeds.</span></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="phone"><video data-src="video/groupruns.mp4?v=s23" poster="video/groupruns.jpg?v=s23" muted loop playsinline preload="none" aria-label="Discover tab showing group sessions starting soon"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="area flip" id="jock">
+    <div class="wrap area-grid">
+      <div>
+        <div class="num">04</div>
+        <p class="eyebrow" style="margin-top:14px">Jock, your AI coach</p>
+        <h2 class="head"><span class="lt">A coach that</span><br>knows your week.</h2>
+        <p class="lead">Jock is an AI coach that already knows your training: your recent workouts, your goals, and how you're recovering. Ask it anything, in plain words, and get an answer about you, not generic advice.</p>
+        <p class="body">Tell Jock what you're aiming for, "10K in 50 minutes on March 15", and it asks what it needs, counts back from race day and lays out dated sessions. Nothing lands in your week until you add it. Ask why a session was moved, what to do with a sore calf, or how your week went. Mention @Jock in a city channel or a chat and it joins the conversation.</p>
+        <p class="body">Your AI, your choice. Jock can run on our AI, ready the moment you sign in, or on your own Claude, OpenAI or Gemini API key if you already use one. Every feature works the same either way.</p>
+        <div class="points">
+          <div class="pt"><b>Plans from a sentence</b><span>Dated sessions built around your race and your current volume.</span></div>
+          <div class="pt"><b>Knows your context</b><span>Workouts, goals, readiness and pain, all part of every answer.</span></div>
+          <div class="pt"><b>You stay in control</b><span>Jock proposes; you add it to your week in one tap.</span></div>
+          <div class="pt"><b>In your chats</b><span>Talk directly, or @mention Jock in a city channel or chat.</span></div>
+          <div class="pt"><b>Use our AI</b><span>Nothing to set up. Jock is ready when you sign in.</span></div>
+          <div class="pt"><b>Or bring your own</b><span>Claude, OpenAI or Gemini, with the model you pick. Encrypted, never shown again.</span></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="vcard dark">
+          <span class="k">Jock</span>
+          <div class="msg me">I want a 10K in 50 minutes on March 15.</div>
+          <div class="msg"><b>Jock</b> · You're running 22 km a week at about 5:30/km. I'd build to 32 km over 10 weeks with one interval day and one long run. Want me to lay it out?</div>
+          <div class="msg me">Yes, but keep Tuesdays for the gym.</div>
+          <div class="msg"><b>Jock</b> · Done. 30 sessions, Tuesdays stay strength. Tap to add them to your week.</div>
+        </div>
+        <div class="phone"><video data-src="video/jock.mp4?v=s23" poster="video/jock.jpg?v=s23" muted loop playsinline preload="none" aria-label="Jock proposing a dated training plan"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="analysis">
+    <div class="wrap area-grid">
+      <div>
+        <div class="num">05</div>
+        <p class="eyebrow" style="margin-top:14px">Analysis</p>
+        <h2 class="head"><span class="lt">Every session,</span><br>measured.</h2>
+        <p class="lead">PolyAthlete measures how you performed, not just what you did. After every planned workout you get an execution report: which steps you completed, whether pace and heart rate were on target, what went well, what drifted, and one thing to carry into the next session.</p>
+        <p class="body">Every grade shows its evidence, step by step, so you can see exactly why a session scored the way it did. Over weeks, your sessions add up into training load compared against what you're used to, trends in pace, distance, heart rate and volume, and personal records picked up automatically. Matches get their own analysis: distance, speed bands, sprints, halves and a heatmap of where you played.</p>
+        <div class="points">
+          <div class="pt"><b>Execution reports</b><span>Planned versus actual, step by step, after every planned workout.</span></div>
+          <div class="pt"><b>Evidence, not just a score</b><span>The numbers behind every grade.</span></div>
+          <div class="pt"><b>Training load</b><span>This week against your usual, so spikes show up early.</span></div>
+          <div class="pt"><b>Trends and records</b><span>Pace, distance, heart rate and volume, by sport and date range.</span></div>
+          <div class="pt"><b>Match analysis</b><span>Heatmaps, sprints and speed bands for match sports.</span></div>
+          <div class="pt"><b>Phone-only data</b><span>No watch? Phone sensors measure steps, cadence, load and impacts.</span></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="phone"><video data-src="video/report.mp4?v=s23" poster="video/report.jpg?v=s23" muted loop playsinline preload="none" aria-label="Execution report grading a run against its plan"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="area flip" id="improve">
+    <div class="wrap area-grid">
+      <div>
+        <div class="num">06</div>
+        <p class="eyebrow" style="margin-top:14px">Getting better</p>
+        <h2 class="head"><span class="lt">Watch yourself</span><br>improve.</h2>
+        <p class="lead">Everything in PolyAthlete points the same way: making you a better athlete, week after week. What you record shapes your recovery, your recovery shapes your plan, and your plan shapes what you record next.</p>
+        <p class="body">Each goal shows where you are against where you need to be, and how likely you are to get there on your current path. Your baselines move as you get fitter, so targets keep up with you. Every report ends with one thing to work on, and your next sessions are adjusted around it. Hard days are spaced, easy days stay easy, and recovery is planned, so you keep improving instead of breaking down.</p>
+        <div class="points">
+          <div class="pt"><b>Goal progress</b><span>Where you are, where you need to be, and your chances of getting there.</span></div>
+          <div class="pt"><b>Moving baselines</b><span>Targets and readiness judged against you, as you get fitter.</span></div>
+          <div class="pt"><b>One thing to improve</b><span>Every report ends with a focus for the next session.</span></div>
+          <div class="pt"><b>Progression, safely</b><span>Load builds gradually; pain and readiness keep it in check.</span></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="vcard">
+          <span class="k">Goal · 10K in 50:00 · March 15</span>
+          <div class="big">52:40<small>predicted now</small></div>
+          <div class="bar"><i style="width:68%"></i></div>
+          <div class="muted" style="font-size:14px;margin-top:8px">68% of the way · on track if the next 4 weeks go to plan</div>
+        </div>
+        <div class="row2">
+          <div class="vcard"><span class="k">Easy pace</span><div class="big" style="font-size:36px">5:41</div><div class="ok" style="font-size:13px">−18 s in 8 weeks</div></div>
+          <div class="vcard"><span class="k">Weekly load</span><div class="big" style="font-size:36px">+12%</div><div class="muted" style="font-size:13px;font-weight:700">Within your safe range</div></div>
+        </div>
+        <div class="vcard dark">
+          <span class="k">Next focus</span>
+          <div style="font-size:17px;font-weight:700;margin-top:8px">Hold pace in the last two intervals. You faded 9 s/km on Thursday.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="head" style="margin-top:14px"><span class="lt">Free to use.</span><br>Perks if you want them.</h2>
+      <p class="lede">PolyAthlete is free: live workouts, planning, recovery, community and analysis. If you'd like Jock to run on our AI, a small fee covers it and adds a few perks.</p>
+      <div class="plans">
+        <div class="plan">
+          <span class="tag">Free</span>
+          <h3>PolyAthlete</h3>
+          <p class="price">Free <small>for everyone</small></p>
           <ul>
-            <li><span><b>Ready to go</b>, no account or key needed</span></li>
-            <li><span><b>Knows your training:</b> workouts, goals and recovery</span></li>
-            <li><span><b>Plans, questions and chats</b>, all in the app</span></li>
+            <li><span><b>Live workouts</b> on PolyAthlete and YouTube</span></li>
+            <li><span><b>Planning</b> with recovery built in</span></li>
+            <li><span><b>Community</b>: city channels, Discover, group sessions</span></li>
+            <li><span><b>Analysis</b>: execution reports, trends and records</span></li>
+            <li><span><b>Jock on your own AI</b>: bring your Claude, OpenAI or Gemini key</span></li>
           </ul>
         </div>
-        <div class="card">
-          <span class="tag">Option 2</span>
-          <h3>Bring your own</h3>
-          <p>Already use an AI provider? Plug in your own API key and Jock runs on it.</p>
+        <div class="plan dark">
+          <span class="tag">Small fee</span>
+          <h3>With our AI</h3>
+          <p class="price">A small monthly fee <small>· monthly or yearly</small></p>
           <ul>
-            <li><span><b>Claude, OpenAI or Gemini</b>, with the model you pick</span></li>
-            <li><span><b>Uses your API credits</b>, not a Claude.ai or ChatGPT subscription</span></li>
-            <li><span><b>Encrypted</b> on our servers and never shown again</span></li>
-            <li><span><b>Switch back</b> to ours any time by removing the key</span></li>
+            <li><span><b>Jock on our AI</b>: nothing to set up, no key needed</span></li>
+            <li><span><b>Up to ten goals</b> at once</span></li>
+            <li><span><b>Your whole history</b> and every trend</span></li>
+            <li><span><b>Match insights</b>: heatmaps and sprint breakdowns</span></li>
+            <li><span><b>Everything</b> in PolyAthlete</span></li>
           </ul>
         </div>
       </div>
+      <p class="fine">Your own AI uses your API credits, not a Claude.ai or ChatGPT subscription. Keys are encrypted and never shown again.</p>
     </div>
   </section>
 
   <section class="closing">
     <div class="wrap">
-      <p class="eyebrow" style="color:#A9ADB4">Android beta</p>
-      <h2 class="display" style="margin-top:14px">Join<br>the team</h2>
+      <p class="eyebrow" style="color:var(--soft)">Android beta</p>
+      <h2 class="head" style="margin-top:14px"><span class="lt">Join</span><br>the team.</h2>
       <p>Train together, even alone. The Android beta is open.</p>
       <a class="btn light beta" href="#">Ask for beta access →</a>
     </div>
@@ -361,8 +413,8 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 PolyAthlete · Screens show sample data</span>
-    <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/delete-account">Delete your account</a> · <a href="mailto:support@polyathlete.live">support@polyathlete.live</a></span>
+    <span>© 2026 PolyAthlete · Screens and numbers show sample data</span>
+    <span><a href="/features/">Every feature</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/delete-account">Delete your account</a> · <a href="mailto:support@polyathlete.live">support@polyathlete.live</a></span>
   </div>
 </footer>
 
@@ -371,73 +423,18 @@
   const BETA = 'mailto:support@polyathlete.live?subject=' + encodeURIComponent('PolyAthlete beta access') +
     '&body=' + encodeURIComponent("I'd like to join the PolyAthlete Android beta. My Google Play email is: ");
   document.querySelectorAll('a.beta').forEach(a => { a.href = BETA; });
-
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
-  const clip = (name, label) => `<div class="phone"><video src="video/${name}.mp4?v=s23" poster="video/${name}.jpg?v=s23" muted loop playsinline ${reduce ? '' : 'autoplay'} preload="none" aria-label="${label}"></video></div>`;
-
-  const SPORTS = {
-    run: { color: '#FF6A5F', big: 'Run.', title: 'Every split, live.', text: 'Your pace on their screen. Their cheers in your ear.',
-      visual: () => clip('stats', 'Live pace, heart rate and cadence charts, then splits') },
-    ride: { color: '#FFC24D', big: 'Ride.', title: 'Every climb, shared.', text: 'Speed, route and elevation, as it happens.',
-      visual: () => clip('multisport', 'Live ride and swim broadcasts alongside runs') },
-    swim: { color: '#7FE3F2', big: 'Swim.', title: 'Every length counts.', text: 'Pace and laps, logged and shared.',
-      visual: () => clip('multisport', 'Live ride and swim broadcasts alongside runs') },
-    lift: { color: '#C7B8FF', big: 'Lift.', title: 'Every set, seen.', text: 'Routines, programs and rest, with friends watching the bar.',
-      visual: () => clip('dashboard', 'Live dashboard showing a run and a strength session') },
-    football: { color: '#D7FF3A', big: 'Play.', title: 'Every match, mapped.', text: 'Where you ran, how hard, and the final score.',
-      visual: () => `<div class="scard" aria-label="Example football match report">
-          <div class="row"><span>Football · 70 min</span><span style="color:#D7FF3A">Won</span></div>
-          <div class="score">3–1</div><div class="label">Sunday five-a-side</div>
-          <div class="pitch">
-            <div class="heat" style="left:52%;top:30%;width:70px;height:60px;background:rgba(255,59,47,.85)"></div>
-            <div class="heat" style="left:66%;top:52%;width:56px;height:46px;background:rgba(255,176,32,.8)"></div>
-            <div class="heat" style="left:36%;top:46%;width:48px;height:40px;background:rgba(255,225,77,.55)"></div>
-          </div>
-          <div class="grid3"><div><b>6.8 km</b><span>Distance</span></div><div><b>14</b><span>Sprints</span></div><div><b>27.1</b><span>Top km/h</span></div></div>
-        </div>` },
-    racket: { color: '#FFE14D', big: 'Rally.', title: 'Every point, kept.', text: 'Tap the point. The score sheet writes itself.',
-      visual: () => `<div class="scard" aria-label="Example tennis score sheet">
-          <div class="row"><span>Tennis · Singles</span><span style="color:#FFE14D">Set 2</span></div>
-          <div class="score">6–4 · 3–2</div><div class="label">30–15</div>
-          <div class="sets">
-            <div><span style="color:#A9ADB4">Set 1</span><span>You</span><span class="win">6</span></div>
-            <div><span></span><span style="color:#A9ADB4">Arjun</span><span style="color:#A9ADB4">4</span></div>
-            <div><span style="color:#A9ADB4">Set 2</span><span>You</span><span class="win">3</span></div>
-            <div><span></span><span style="color:#A9ADB4">Arjun</span><span style="color:#A9ADB4">2</span></div>
-          </div>
-        </div>` },
-  };
-  const tabs = document.querySelectorAll('.tab');
-  function show(key) {
-    const s = SPORTS[key];
-    document.documentElement.style.setProperty('--sport', s.color);
-    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.sport === key)));
-    document.getElementById('s-big').textContent = s.big;
-    document.getElementById('s-title').textContent = s.title;
-    document.getElementById('s-text').textContent = s.text;
-    document.getElementById('s-visual').innerHTML = s.visual();
-  }
-  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.sport)));
-  show('run');
-
-  const rows = document.querySelectorAll('.frow');
-  const rowVideo = document.getElementById('row-video');
-  rows.forEach(r => r.addEventListener('click', () => {
-    rows.forEach(x => x.setAttribute('aria-selected', String(x === r)));
-    const name = r.dataset.clip;
-    rowVideo.poster = `video/${name}.jpg?v=s23`;
-    rowVideo.src = `video/${name}.mp4?v=s23`;
-    if (!reduce) rowVideo.play().catch(() => {});
-  }));
-  if (!reduce && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { if (!rowVideo.src) rowVideo.src = rowVideo.dataset.src; rowVideo.play().catch(() => {}); }
-      else if (rowVideo.src) rowVideo.pause();
-    }, { rootMargin: '200px 0px' }).observe(rowVideo);
-  } else {
-    rowVideo.src = rowVideo.dataset.src;
-  }
+  const lazy = document.querySelectorAll('video[data-src]');
+  if (reduce || !('IntersectionObserver' in window)) { lazy.forEach(v => { v.src = v.dataset.src; }); return; }
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+      else if (v.src) v.pause();
+    }
+  }, { rootMargin: '200px 0px' });
+  lazy.forEach(v => io.observe(v));
 })();
 </script>
 </body>
