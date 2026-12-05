@@ -138,6 +138,24 @@
   .contact a.mail { font-weight: 700; margin-top: auto; word-break: break-all; }
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 40px 0 0 144px; }
   @media (max-width: 960px) { .faq, .contacts, .steps { margin-left: 0; } .contacts, .steps { grid-template-columns: 1fr; } }
+  /* Phone menu: the tabs fold into a button that opens a dropdown */
+  .menu-btn { display: none; appearance: none; border: 0; background: transparent; width: 44px; height: 40px; border-radius: 10px; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+  .menu-btn span { display: block; width: 20px; height: 2px; border-radius: 2px; background: #0B0B0C; transition: transform .2s, opacity .2s; }
+  .pill.open .menu-btn span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .pill.open .menu-btn span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  @media (max-width: 1000px) {
+    .navbar { padding: 0 12px; }
+    .pill { position: relative; width: 100%; max-width: 560px; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 14px; }
+    .pill .brand { margin-right: auto; }
+    .pill .menu-btn { display: flex; order: 3; }
+    .pill .get { order: 2; font-size: 13px; padding: 9px 12px; }
+    .pill nav { display: none !important; }
+    .pill.open nav { display: grid !important; position: absolute; top: calc(100% + 8px); left: 0; right: 0; gap: 2px; padding: 8px; background: #fff; border-radius: 16px; box-shadow: 0 18px 40px -16px rgba(0,0,0,.35); }
+    .pill.open nav a { font-size: 17px; font-weight: 700; color: #0B0B0C; padding: 14px 14px; border-radius: 10px; }
+    .pill.open nav a[aria-current] { background: #F2F2EF; }
+    .pill.open nav a:active { background: #F2F2EF; }
+  }
+  @media (max-width: 340px) { .pill .get { display: none; } }
 </style>
 </head>
 <body>
@@ -152,6 +170,7 @@
       <a href="/contribute/">Contribute</a>
       <a href="/inquiries/">Inquiries</a>
     </nav>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
     <a class="get beta" href="#">Get the beta</a>
   </div>
 </div>
@@ -243,6 +262,20 @@
   const BETA = 'mailto:support@polyathlete.live?subject=' + encodeURIComponent('PolyAthlete beta access') +
     '&body=' + encodeURIComponent("I'd like to join the PolyAthlete Android beta. My Google Play email is: ");
   document.querySelectorAll('a.beta').forEach(a => { a.href = BETA; });
+</script>
+<script>
+(() => {
+  const pill = document.querySelector('.pill');
+  const btn = pill && pill.querySelector('.menu-btn');
+  const menu = pill && pill.querySelector('nav');
+  if (!btn || !menu) return;
+  menu.id = 'site-menu';
+  const set = (open) => { pill.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); set(!pill.classList.contains('open')); });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', (e) => { if (!pill.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+})();
 </script>
 </body>
 </html>
