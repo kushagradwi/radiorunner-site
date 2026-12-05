@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features · PolyAthlete</title>
-<meta name="description" content="Everything PolyAthlete does, in detail: live broadcasting and YouTube streaming, recovery that shapes your plan, an AI coach, goal programmes, performance tracking, every sport, and your devices in one place.">
-<meta property="og:title" content="PolyAthlete features">
-<meta property="og:description" content="Everything PolyAthlete does, in detail.">
+<title>Product · PolyAthlete</title>
+<meta name="description" content="Everything PolyAthlete does: live workouts, planning, community, Jock, analysis and getting better.">
+<meta property="og:title" content="PolyAthlete: product">
+<meta property="og:description" content="Everything PolyAthlete does: live workouts, planning, community, Jock, analysis and getting better.">
 <meta property="og:image" content="https://polyathlete.live/img/dashboard.jpg?v=s23">
 <meta name="theme-color" content="#F2F2EF">
 <link rel="icon" type="image/png" href="/img/favicon.png">
@@ -140,6 +140,46 @@
     .pill.open nav a:active { background: #F2F2EF; }
   }
   @media (max-width: 340px) { .pill .get { display: none; } }
+  .lt { font-weight: 300; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
+  .tile { position: relative; display: flex; flex-direction: column; background: var(--card); border-radius: 24px; padding: 26px 26px 0; text-decoration: none; color: inherit; overflow: hidden; min-height: 360px; transition: transform .2s, box-shadow .2s; }
+  .tile:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rgba(0,0,0,.35); }
+  .tile .n { font-weight: 800; color: #C9CBC4; font-size: 15px; }
+  .tile h3 { font-weight: 800; font-size: 30px; letter-spacing: -.045em; line-height: 1; margin-top: 10px; }
+  .tile p { color: var(--muted); font-size: 15px; margin-top: 10px; }
+  .tile .go { position: absolute; top: 22px; right: 22px; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .tile .shot { margin: 22px auto 0; width: 62%; aspect-ratio: 720 / 760; border-radius: 26px 26px 0 0; background: var(--ink) center top / cover no-repeat; border: 6px solid var(--ink); border-bottom: 0; }
+  .how { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; margin: 40px 0 0 144px; }
+  .how ol { list-style: none; display: grid; gap: 12px; counter-reset: s; }
+  .how li { counter-increment: s; background: var(--card); border-radius: 18px; padding: 20px 22px 20px 74px; position: relative; }
+  .how li::before { content: counter(s); position: absolute; left: 20px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .how li b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+  .how li span { color: var(--muted); font-size: 15px; }
+  .phone { width: 280px; aspect-ratio: 720 / 1480; border-radius: 40px; overflow: hidden; background: var(--ink); padding: 8px; }
+  .phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 32px; display: block; }
+  .mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 40px 0 0 144px; }
+  .mini div { background: var(--card); border-radius: 16px; padding: 18px; }
+  .mini b { display: block; font-weight: 800; font-size: 16px; }
+  .mini span { color: var(--muted); font-size: 14px; }
+  .next { display: flex; justify-content: space-between; gap: 12px; margin: 48px 0 0 144px; flex-wrap: wrap; }
+  .next a { text-decoration: none; font-weight: 800; background: var(--card); padding: 14px 18px; border-radius: 12px; }
+  .vstack { display: grid; gap: 12px; width: 320px; }
+  .vcard { background: var(--card); border-radius: 20px; padding: 20px; }
+  .vcard.dark { background: var(--ink); color: #fff; }
+  .vcard .k { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .vcard .big { font-weight: 800; font-size: 44px; letter-spacing: -.05em; line-height: 1; margin-top: 8px; }
+  .vcard .big small { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .bar { height: 8px; border-radius: 6px; background: #E3E3DE; margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--ink); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 960px) {
+    .tiles { grid-template-columns: 1fr; }
+    .how, .mini, .next { margin-left: 0; }
+    .how { grid-template-columns: 1fr; justify-items: center; }
+    .how ol { width: 100%; }
+    .mini { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .mini { grid-template-columns: 1fr; } .phone, .vstack { width: min(280px, 100%); } }
 </style>
 </head>
 <body>
@@ -161,297 +201,42 @@
 
 <main>
   <div class="wrap intro">
-    <span class="mono kicker">Android beta</span>
-    <h1><span class="lt">Every feature,</span><br>in detail.</h1>
-    <p>Here is everything it does, how each part works, and how the parts work together: what you record shapes your recovery, your recovery shapes your plan, and your plan shapes what you record next.</p>
+    <span class="mono kicker">Product</span>
+    <h1><span class="lt">Everything</span><br>in one app.</h1>
+    <p>Tap a feature to see how it works.</p>
   </div>
-
-  <nav class="jump" aria-label="Features">
+  <section class="feat" style="padding-top:24px">
     <div class="wrap">
-      <a href="#live">Live</a>
-      <a href="#recovery">Recovery</a>
-      <a href="#planning">Planning</a>
-      <a href="#performance">Performance</a>
-      <a href="#coach">Jock</a>
-      <a href="#sports">Sports</a>
-      <a href="#builders">Workouts and routes</a>
-      <a href="#community">Community</a>
-      <a href="#devices">Devices and data</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#ai">Your AI</a>
-    </div>
-  </nav>
-
-  <!-- 01 Live -->
-  <section class="feat" id="live">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">01</span>
-        <div>
-          <span class="mono kicker">Live</span>
-          <h2>Go live, here<br>and on YouTube.</h2>
-          <p class="lead">Every workout can be a live broadcast. One tap starts recording, and the people who follow you can watch it unfold in real time. The same app can stream your camera to your own YouTube channel at the same time.</p>
-          <p class="lead">There's no second app and no extra gear. Live unlocks once you have 10 followers.</p>
-        </div>
+      <div class="tiles">
+        <a class="tile" href="/live/"><span class="n">01</span><span class="go" aria-hidden="true">→</span>
+          <h3><span class="lt">Broadcast it.</span><br>Let them in.</h3><p>Go live in one tap. Your people watch, cheer and chat in real time.</p>
+          <span class="shot" style="background-image:url('/video/observatory.jpg?v=s23')" role="img" aria-label=""></span></a>
+        <a class="tile" href="/plan/"><span class="n">02</span><span class="go" aria-hidden="true">→</span>
+          <h3><span class="lt">A plan that</span><br>knows your body.</h3><p>Set a goal. Get a programme that adapts to your recovery.</p>
+          <span class="shot" style="background-image:url('/video/workout.jpg?v=s23')" role="img" aria-label=""></span></a>
+        <a class="tile" href="/community/"><span class="n">03</span><span class="go" aria-hidden="true">→</span>
+          <h3><span class="lt">Find your people,</span><br>in any city.</h3><p>City channels, group sessions and races you can watch.</p>
+          <span class="shot" style="background-image:url('/video/groupruns.jpg?v=s23')" role="img" aria-label=""></span></a>
+        <a class="tile" href="/jock/"><span class="n">04</span><span class="go" aria-hidden="true">→</span>
+          <h3><span class="lt">A coach that</span><br>knows your week.</h3><p>Ask Jock anything. It knows your goals, training and recovery.</p>
+          <span class="shot" style="background-image:url('/video/jock.jpg?v=s23')" role="img" aria-label=""></span></a>
+        <a class="tile" href="/analysis/"><span class="n">05</span><span class="go" aria-hidden="true">→</span>
+          <h3><span class="lt">Every session,</span><br>measured.</h3><p>Every planned workout graded against the plan, with the evidence.</p>
+          <span class="shot" style="background-image:url('/video/report.jpg?v=s23')" role="img" aria-label=""></span></a>
+        <a class="tile" href="/improve/"><span class="n">06</span><span class="go" aria-hidden="true">→</span>
+          <h3><span class="lt">Watch yourself</span><br>improve.</h3><p>Your goal, your trend and one thing to work on next.</p>
+          <span class="shot" style="background-image:url('/video/stats.jpg?v=s23')" role="img" aria-label=""></span></a>
       </div>
-      <div class="details">
-        <div class="d"><h3>Live on PolyAthlete</h3><p>Followers see your route on a live map, with pace or speed, heart rate and zones, distance, elapsed time and splits as you complete them.</p></div>
-        <div class="d"><h3>Cheers and chat</h3><p>Followers send cheers and messages while you train. They reach you mid-session, so you feel the support when it counts.</p></div>
-        <div class="d"><h3>Live on YouTube</h3><p>Stream your phone's camera straight to your YouTube channel, with your heart rate, route and stats drawn on screen. Your stream key stays encrypted on your phone.</p></div>
-        <div class="d"><h3>Tune in</h3><p>The Live tab shows who's broadcasting now. Tune in to an athlete and follow along, including from a live widget on your lock screen.</p></div>
-        <div class="d"><h3>Beyond running</h3><p>Rides, swims, strength sessions and matches go live too: set-by-set for lifting, and the score for matches.</p></div>
-        <div class="d"><h3>You choose who sees it</h3><p>Set who can watch each session before you start. Below 10 followers, sessions are shared when you finish instead of live.</p></div>
+      <div class="mini" style="margin-left:0">
+        <div><b>Every kind of training</b><span>Runs, rides, swims, lifting and matches.</span></div>
+        <div><b>Workouts and routes</b><span>Design sessions, build routes, check the forecast.</span></div>
+        <div><b>Your devices</b><span>Garmin, Wear OS, Health Connect, or just your phone.</span></div>
+        <div><b>Your AI</b><span>Use ours, or bring your own key.</span></div>
+        <div><b>Privacy</b><span>Recovery private by default. No ads.</span></div>
+        <div><b>Pricing</b><span>Free to use. Perks with our AI.</span></div>
       </div>
     </div>
   </section>
-
-  <!-- 02 Recovery -->
-  <section class="feat" id="recovery">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">02</span>
-        <div>
-          <span class="mono kicker">Recovery</span>
-          <h2>Recovery that<br>plans with you.</h2>
-          <p class="lead">PolyAthlete brings your recovery data together from every source you use: your watch, your phone's health data, your workouts, and what you tell it each morning. It keeps a recovery journal and tracks pain over time.</p>
-          <p class="lead">It then uses all of that when it plans your training. If your body needs a lighter day, your plan changes before you overdo it, not after.</p>
-        </div>
-      </div>
-      <div class="flow">
-        <div class="step"><span class="mono">1 · Collect</span><h3>Every data source</h3><p>Sleep, heart-rate variability and resting heart rate from Health Connect, plus every workout you record.</p></div>
-        <div class="step"><span class="mono">2 · Journal</span><h3>Check in and log pain</h3><p>A 20-second morning check-in, a body map for anything that hurts, and a quick pain check after each workout.</p></div>
-        <div class="step"><span class="mono">3 · Score</span><h3>Daily readiness</h3><p>One score each morning that weighs sleep, energy, soreness, pain and your baselines.</p></div>
-        <div class="step"><span class="mono">4 · Plan</span><h3>Your plan adapts</h3><p>Today's session is checked against your readiness and training load, then trimmed, moved or held when it should be.</p></div>
-      </div>
-      <div class="details">
-        <div class="d"><h3>Recovery journal</h3><p>Every check-in, pain log and post-workout note is kept in one journal, day by day, so you can see how you've been recovering over weeks, not just today.</p></div>
-        <div class="d"><h3>Pain tracking</h3><p>Tap where it hurts on a body map and rate it. After each workout, note whether a pain started before, during or after, and whether it's getting better or worse.</p></div>
-        <div class="d"><h3>Baselines from your health data</h3><p>HRV and resting heart rate from Health Connect build your personal baseline, so a "low" day is judged against you, not an average.</p></div>
-        <div class="d"><h3>Today's risk, explained</h3><p>Each planned session gets a risk level built from pain, training load, recovery and your history, with the reasons spelled out.</p></div>
-        <div class="d"><h3>Adjust in one tap</h3><p>When risk is high, PolyAthlete suggests trimming an easy or long session, or moving it to another day. Red-flag pain holds the session entirely.</p></div>
-        <div class="d"><h3>Every sport counts</h3><p>Runs, rides, matches and strength sessions all feed your training load, so a hard football match makes tomorrow's run plan more careful.</p></div>
-        <div class="d"><h3>Strength recovery</h3><p>The strength planner suggests recovery and mobility work based on your recent runs and the sessions you have coming up.</p></div>
-        <div class="d"><h3>Reminders</h3><p>Choose when to be reminded to check in. If you've already checked in that day, the reminder stays quiet.</p></div>
-        <div class="d"><h3>Private by default</h3><p>Your journal stays on your phone. You can choose to share your readiness and sore areas with your followers, and stop at any time.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 Planning -->
-  <section class="feat" id="planning">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">03</span>
-        <div>
-          <span class="mono kicker">Goals and planning</span>
-          <h2>A goal becomes<br>a programme.</h2>
-          <p class="lead">Set a goal and PolyAthlete builds a programme around it: real, structured sessions laid out over a rolling two weeks, so the plan always reflects how your training is actually going.</p>
-          <p class="lead">Every number in your plan, from distances and paces to load, is calculated from your own data by clear rules. AI is only used to explain it in plain words.</p>
-        </div>
-      </div>
-      <div class="details">
-        <div class="d"><h3>Goal wizard</h3><p>Pick a goal, such as a race time, a distance or a training target, and set the date. The wizard asks only what it needs.</p></div>
-        <div class="d"><h3>Rolling two-week programme</h3><p>Sessions are planned two weeks ahead and refreshed as you train, so a missed day or a great week reshapes what comes next.</p></div>
-        <div class="d"><h3>Runs, strength and recovery</h3><p>Programmes mix sport sessions, strength work and recovery sessions, each a structured workout you can start directly.</p></div>
-        <div class="d"><h3>Planned around recovery</h3><p>Your readiness, pain and training load are part of the plan. Hard days are spaced out and sessions are eased when your body needs it.</p></div>
-        <div class="d"><h3>Progress you can see</h3><p>Each goal shows where you are against where you need to be, and how likely you are to get there on your current path.</p></div>
-        <div class="d"><h3>Today, at a glance</h3><p>Today shows your next planned session with its risk level and the reasons behind it.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 Performance -->
-  <section class="feat" id="performance">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">04</span>
-        <div>
-          <span class="mono kicker">Performance tracking</span>
-          <h2>Every session,<br>measured.</h2>
-          <p class="lead">PolyAthlete tracks how you perform, not just what you did. Planned workouts are graded against the plan, and your history builds into trends, records and training load that feed back into your planning and recovery.</p>
-        </div>
-      </div>
-      <div class="details">
-        <div class="d"><h3>Execution report</h3><p>After a planned workout you get a report: which steps you completed, whether pace and heart rate were on target, what went well, what drifted, and one thing to carry into the next session.</p></div>
-        <div class="d"><h3>Evidence, not just a score</h3><p>Every grade shows the numbers behind it, step by step, so you can see exactly why a session was rated the way it was.</p></div>
-        <div class="d"><h3>Training load</h3><p>Every session's duration and intensity add up into your load over time, compared against what you're used to, so spikes are spotted early.</p></div>
-        <div class="d"><h3>Trends and history</h3><p>Pace, distance, heart rate and volume across weeks and months, filtered by sport and date range on your profile.</p></div>
-        <div class="d"><h3>Personal records</h3><p>Best efforts are picked up automatically as you train.</p></div>
-        <div class="d"><h3>Match analysis</h3><p>For football and other match sports: distance, speed bands, sprints, halves and a heatmap of where you played.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 Jock -->
-  <section class="feat" id="coach">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">05</span>
-        <div>
-          <span class="mono kicker">Jock, your AI coach</span>
-          <h2>A coach that<br>knows your week.</h2>
-          <p class="lead">Jock is an AI coach that knows your training: your recent workouts, your goals and how you're recovering. Ask it anything, or tell it what you're aiming for and get a plan with dates on it.</p>
-        </div>
-      </div>
-      <div class="details">
-        <div class="d"><h3>Plans from a sentence</h3><p>"10K in 50 minutes on March 15." Jock asks what it needs, counts back from race day and lays out dated sessions.</p></div>
-        <div class="d"><h3>You stay in control</h3><p>Jock proposes; nothing lands in your week until you add it, in one tap.</p></div>
-        <div class="d"><h3>Every sport</h3><p>Runs, rides, swims and strength: Jock plans across everything you do.</p></div>
-        <div class="d"><h3>In your chats</h3><p>Talk to Jock directly, or mention @Jock in a conversation to bring it in.</p></div>
-        <div class="d"><h3>Group sessions</h3><p>Ask Jock to organise a group session and it sets one up for your crew.</p></div>
-        <div class="d"><h3>Your own AI</h3><p>Already pay for AI? Plug in your own Claude, OpenAI or Gemini API key and Jock runs on it.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 Sports -->
-  <section class="feat" id="sports">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">06</span>
-        <div>
-          <span class="mono kicker">However you train</span>
-          <h2>The numbers<br>that matter.</h2>
-          <p class="lead">Each kind of training is recorded the way it should be, and all of it counts toward the same load, the same recovery and the same goals.</p>
-        </div>
-      </div>
-      <div class="details">
-        <div class="d"><h3>Run and walk</h3><p>GPS route, pace, splits, heart-rate zones and cadence, with structured intervals and on-screen targets.</p></div>
-        <div class="d"><h3>Ride</h3><p>Speed, distance, climbing and your route, live or recorded.</p></div>
-        <div class="d"><h3>Swim</h3><p>Pace and laps, logged and shared like any other workout.</p></div>
-        <div class="d"><h3>Strength</h3><p>Build routines from an exercise library, log every set, rep and rest, follow ready-made programs, and stream your sets live.</p></div>
-        <div class="d"><h3>Football, hockey, basketball</h3><p>Score, halves, distance, speed bands, sprints and a heatmap. No watch? Your phone's motion sensors measure steps, load and impacts.</p></div>
-        <div class="d"><h3>Tennis, badminton, pickleball</h3><p>Tap each point as it happens; sets, games and the score sheet are saved to your activity. Team matches let friends join with a code.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 Builders -->
-  <section class="feat" id="builders">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">07</span>
-        <div>
-          <span class="mono kicker">Workouts and routes</span>
-          <h2>Design it,<br>then go.</h2>
-          <p class="lead">Build the exact session you want, plan where you'll do it, and check the conditions before you head out.</p>
-        </div>
-      </div>
-      <div class="details">
-        <div class="d"><h3>Workout designer</h3><p>Warm-ups, intervals, pyramids, progressions and cool-downs, step by step, with pace, heart-rate or effort targets for each step.</p></div>
-        <div class="d"><h3>Route builder</h3><p>Tap to place points and the route follows roads and paths. Drag to reshape it, make it a loop or an out-and-back, and undo any change.</p></div>
-        <div class="d"><h3>Elevation and finish time</h3><p>See the climb along the route and an estimated finish time based on your own pace, not an average.</p></div>
-        <div class="d"><h3>Compare conditions</h3><p>Compare up to four routes against the forecast: heat, wind and rain along each one, timed to when you'd actually be there.</p></div>
-        <div class="d"><h3>Routes on workouts</h3><p>Attach a saved route to a workout so the plan and the place go together.</p></div>
-        <div class="d"><h3>Before you start</h3><p>A quick look at the session and the route's climb before you head out.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08 Community -->
-  <section class="feat" id="community">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">08</span>
-        <div>
-          <span class="mono kicker">Community</span>
-          <h2>Find your<br>crew.</h2>
-          <p class="lead">Training is better with people. PolyAthlete helps you find who's training near you, follow the athletes you care about, and share what you've done.</p>
-        </div>
-      </div>
-      <div class="details">
-        <div class="d"><h3>Discover</h3><p>A tab for each kind of training: a spotlight athlete, who's live now, sessions starting soon nearby, and who's been active this week.</p></div>
-        <div class="d"><h3>Group sessions</h3><p>See the start time, meeting point, distance and who's going, and open the full plan before you head out.</p></div>
-        <div class="d"><h3>Watch races</h3><p>Follow an event on its course map. Slide along the course to see who has passed each point, with the people you follow highlighted.</p></div>
-        <div class="d"><h3>Chat</h3><p>Direct messages, comments on workouts, and a city channel to talk with athletes nearby.</p></div>
-        <div class="d"><h3>Share studio</h3><p>Turn any workout into a poster: city prints, route art or full split breakdowns, sized for stories and feeds.</p></div>
-        <div class="d"><h3>Followers and feed</h3><p>Follow athletes, see their finished workouts, and tune in when they go live.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 Devices -->
-  <section class="feat" id="devices">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">09</span>
-        <div>
-          <span class="mono kicker">Devices and data sources</span>
-          <h2>All your data,<br>one place.</h2>
-          <p class="lead">Use what you already have. PolyAthlete gathers your training and health data from your watch, your phone and Health Connect, and puts it to work in your recovery, your plans and your reports.</p>
-        </div>
-      </div>
-      <div class="details">
-        <div class="d"><h3>Garmin</h3><p>Record on your Garmin watch with the PolyAthlete watch app, and see your health data through Health Connect.</p></div>
-        <div class="d"><h3>Wear OS</h3><p>Record from your Wear OS watch and sync to your phone.</p></div>
-        <div class="d"><h3>Health Connect</h3><p>Sleep, heart-rate variability and resting heart rate feed your readiness and baselines.</p></div>
-        <div class="d"><h3>Just your phone</h3><p>No watch needed. Your phone's GPS and motion sensors record your route, steps, cadence, load and impacts.</p></div>
-        <div class="d"><h3>One history</h3><p>However a workout was recorded, it lands in the same history and counts toward the same load and goals.</p></div>
-        <div class="d"><h3>Camera</h3><p>Your phone's camera powers YouTube streaming, with your live stats drawn on top.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10 Privacy -->
-  <section class="feat" id="privacy">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">10</span>
-        <div>
-          <span class="mono kicker">Privacy and control</span>
-          <h2>Yours to<br>share.</h2>
-          <p class="lead">You decide what's public. Your recovery is private unless you choose otherwise, and the most sensitive data never leaves your phone.</p>
-        </div>
-      </div>
-      <div class="details">
-        <div class="d"><h3>Per-session visibility</h3><p>Choose who can see each workout and who can watch it live.</p></div>
-        <div class="d"><h3>Private recovery</h3><p>Your journal and pain logs stay on your phone unless you choose to share your readiness with followers.</p></div>
-        <div class="d"><h3>Cycle tracking on device</h3><p>Optional cycle tracking is encrypted on your phone and never sent to our servers.</p></div>
-        <div class="d"><h3>Encrypted keys</h3><p>Your YouTube stream key stays on your phone, encrypted. Your own AI key is encrypted on our servers and never shown again.</p></div>
-        <div class="d"><h3>Delete any time</h3><p>Delete your account in the app or at <a href="/delete-account">polyathlete.live/delete-account</a>.</p></div>
-        <div class="d"><h3>No ads</h3><p>PolyAthlete has no ads, and we don't sell your data.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 AI -->
-  <section class="feat" id="ai">
-    <div class="wrap">
-      <div class="feat-head">
-        <span class="num">11</span>
-        <div>
-          <span class="mono kicker">Jock's AI</span>
-          <h2>Your AI,<br>your choice.</h2>
-          <p class="lead">Jock can run on our AI provider, or on one you already use. Everything on this page works the same either way.</p>
-        </div>
-      </div>
-      <div class="plans two">
-        <div class="plan ours">
-          <span class="mono">Option 1</span>
-          <h3>Use ours</h3>
-          <p class="who">Nothing to set up. Jock is ready the moment you sign in.</p>
-          <ul>
-            <li>No account or API key needed</li>
-            <li>Jock knows your workouts, goals and recovery</li>
-            <li>Plans, questions and chats, all in the app</li>
-          </ul>
-        </div>
-        <div class="plan">
-          <span class="mono kicker">Option 2</span>
-          <h3>Bring your own</h3>
-          <p class="who">Already use an AI provider? Plug in your own API key and Jock runs on it.</p>
-          <ul>
-            <li>Claude, OpenAI or Gemini, with the model you pick</li>
-            <li>Add your key in Settings; Jock checks it works before saving</li>
-            <li>Uses your API credits, not a Claude.ai or ChatGPT subscription</li>
-            <li>Encrypted on our servers and never shown again</li>
-            <li>Remove the key any time to switch back to ours</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="closing">
     <div class="wrap">
       <span class="mono">Android beta</span>
